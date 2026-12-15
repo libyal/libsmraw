@@ -93,7 +93,12 @@ int libsmraw_io_handle_initialize(
 		 "%s: unable to clear IO handle.",
 		 function );
 
-		goto on_error;
+		memory_free(
+		 *io_handle );
+
+		*io_handle = NULL;
+
+		return( -1 );
 	}
 	( *io_handle )->maximum_segment_size = LIBSMRAW_DEFAULT_MAXIMUM_SEGMENT_SIZE;
 
@@ -457,7 +462,7 @@ ssize_t libsmraw_io_handle_write_segment_data(
          libcerror_error_t **error )
 {
 	static char *function = "libsmraw_io_handle_write_segment_data";
-	ssize_t write_count    = 0;
+	ssize_t write_count   = 0;
 
 	LIBSMRAW_UNREFERENCED_PARAMETER( segment_index )
 	LIBSMRAW_UNREFERENCED_PARAMETER( segment_flags )
@@ -643,7 +648,8 @@ int libsmraw_io_handle_get_basename_size(
 	}
 #else
 	*basename_size = io_handle->basename_size;
-#endif
+#endif /* defined( HAVE_WIDE_SYSTEM_CHARACTER ) */
+
 	return( 1 );
 }
 
@@ -749,7 +755,8 @@ int libsmraw_io_handle_get_basename(
 	}
 #else
 	narrow_basename_size = io_handle->basename_size;
-#endif
+#endif /* defined( HAVE_WIDE_SYSTEM_CHARACTER ) */
+
 	if( basename_size < narrow_basename_size )
 	{
 		libcerror_error_set(
@@ -831,7 +838,8 @@ int libsmraw_io_handle_get_basename(
 		return( -1 );
 	}
 	basename[ io_handle->basename_size - 1 ] = 0;
-#endif
+#endif /* defined( HAVE_WIDE_SYSTEM_CHARACTER ) */
+
 	return( 1 );
 }
 
@@ -897,10 +905,10 @@ int libsmraw_io_handle_set_basename(
 	if( io_handle->basename != NULL )
 	{
 		memory_free(
-		  io_handle->basename );
+		 io_handle->basename );
 
-		 io_handle->basename      = NULL;
-		 io_handle->basename_size = 0;
+		io_handle->basename = NULL;
+		io_handle->basename_size = 0;
 	}
 #if defined( HAVE_WIDE_SYSTEM_CHARACTER )
 	if( libclocale_codepage == 0 )
@@ -954,7 +962,8 @@ int libsmraw_io_handle_set_basename(
 	}
 #else
 	io_handle->basename_size = basename_length + 1;
-#endif
+#endif /* defined( HAVE_WIDE_SYSTEM_CHARACTER ) */
+
 	io_handle->basename = system_string_allocate(
 	                       io_handle->basename_size );
 
@@ -1024,7 +1033,7 @@ int libsmraw_io_handle_set_basename(
 		memory_free(
 		 io_handle->basename );
 
-		io_handle->basename      = NULL;
+		io_handle->basename = NULL;
 		io_handle->basename_size = 0;
 
 		return( -1 );
@@ -1045,13 +1054,14 @@ int libsmraw_io_handle_set_basename(
 		memory_free(
 		 io_handle->basename );
 
-		io_handle->basename      = NULL;
+		io_handle->basename = NULL;
 		io_handle->basename_size = 0;
 
 		return( -1 );
 	}
 	io_handle->basename[ basename_length ] = 0;
-#endif
+#endif /* defined( HAVE_WIDE_SYSTEM_CHARACTER ) */
+
 	return( 1 );
 }
 
@@ -1157,7 +1167,8 @@ int libsmraw_io_handle_get_basename_size_wide(
 
 		return( -1 );
 	}
-#endif
+#endif /* defined( HAVE_WIDE_SYSTEM_CHARACTER ) */
+
 	return( 1 );
 }
 
@@ -1263,7 +1274,8 @@ int libsmraw_io_handle_get_basename_wide(
 
 		return( -1 );
 	}
-#endif
+#endif /* defined( HAVE_WIDE_SYSTEM_CHARACTER ) */
+
 	if( basename_size < wide_basename_size )
 	{
 		libcerror_error_set(
@@ -1345,7 +1357,8 @@ int libsmraw_io_handle_get_basename_wide(
 
 		return( -1 );
 	}
-#endif
+#endif /* defined( HAVE_WIDE_SYSTEM_CHARACTER ) */
+
 	return( 1 );
 }
 
@@ -1411,10 +1424,10 @@ int libsmraw_io_handle_set_basename_wide(
 	if( io_handle->basename != NULL )
 	{
 		memory_free(
-		  io_handle->basename );
+		 io_handle->basename );
 
-		 io_handle->basename      = NULL;
-		 io_handle->basename_size = 0;
+		io_handle->basename = NULL;
+		io_handle->basename_size = 0;
 	}
 #if defined( HAVE_WIDE_SYSTEM_CHARACTER )
 	io_handle->basename_size = basename_length + 1;
@@ -1500,7 +1513,7 @@ int libsmraw_io_handle_set_basename_wide(
 		memory_free(
 		 io_handle->basename );
 
-		io_handle->basename      = NULL;
+		io_handle->basename = NULL;
 		io_handle->basename_size = 0;
 
 		return( -1 );
@@ -1561,7 +1574,7 @@ int libsmraw_io_handle_set_basename_wide(
 		memory_free(
 		 io_handle->basename );
 
-		io_handle->basename      = NULL;
+		io_handle->basename = NULL;
 		io_handle->basename_size = 0;
 
 		return( -1 );

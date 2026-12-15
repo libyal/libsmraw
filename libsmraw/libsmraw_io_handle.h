@@ -38,21 +38,21 @@ typedef struct libsmraw_io_handle libsmraw_io_handle_t;
 
 struct libsmraw_io_handle
 {
-        /* The basename
+	/* The basename
 	 */
-        system_character_t *basename;
+	system_character_t *basename;
 
-        /* The basename size
+	/* The basename size
 	 */
-        size_t basename_size;
+	size_t basename_size;
 
 	/* The media size
 	 */
-        size64_t media_size;
+	size64_t media_size;
 
 	/* The maximum segment size
 	 */
-        size64_t maximum_segment_size;
+	size64_t maximum_segment_size;
 
 	/* The number of segments, used for filename creation during write
 	 */

@@ -157,7 +157,7 @@ PyObject *pysmraw_glob(
 	if( result == -1 )
 	{
 		pysmraw_error_fetch_and_raise(
-	         PyExc_RuntimeError,
+		 PyExc_RuntimeError,
 		 "%s: unable to determine if string object is of type unicode.",
 		 function );
 
@@ -182,11 +182,11 @@ PyObject *pysmraw_glob(
 		Py_BEGIN_ALLOW_THREADS
 
 		result = libsmraw_glob_wide(
-			  filename_wide,
-			  filename_length,
-			  &filenames_wide,
-			  &number_of_filenames,
-			  &error );
+		          filename_wide,
+		          filename_length,
+		          &filenames_wide,
+		          &number_of_filenames,
+		          &error );
 
 		Py_END_ALLOW_THREADS
 
@@ -209,31 +209,32 @@ PyObject *pysmraw_glob(
 		}
 #if PY_MAJOR_VERSION >= 3
 		filename_narrow = PyBytes_AsString(
-				   utf8_string_object );
+		                   utf8_string_object );
 
 		filename_length = PyBytes_Size(
-				   utf8_string_object );
+		                   utf8_string_object );
 #else
 		filename_narrow = PyString_AsString(
-				   utf8_string_object );
+		                   utf8_string_object );
 
 		filename_length = PyString_Size(
-				   utf8_string_object );
+		                   utf8_string_object );
 #endif
 		Py_BEGIN_ALLOW_THREADS
 
 		result = libsmraw_glob(
-			  filename_narrow,
-			  filename_length,
-			  &filenames_narrow,
-			  &number_of_filenames,
-			  &error );
+		          filename_narrow,
+		          filename_length,
+		          &filenames_narrow,
+		          &number_of_filenames,
+		          &error );
 
 		Py_END_ALLOW_THREADS
 
 		Py_DecRef(
 		 utf8_string_object );
-#endif
+#endif /* defined( HAVE_WIDE_SYSTEM_CHARACTER ) */
+
 		if( result != 1 )
 		{
 			pysmraw_error_raise(
@@ -248,7 +249,7 @@ PyObject *pysmraw_glob(
 			goto on_error;
 		}
 		list_object = PyList_New(
-			       (Py_ssize_t) number_of_filenames );
+		               (Py_ssize_t) number_of_filenames );
 
 		for( filename_index = 0;
 		     filename_index < number_of_filenames;
@@ -256,11 +257,11 @@ PyObject *pysmraw_glob(
 		{
 #if defined( HAVE_WIDE_SYSTEM_CHARACTER )
 			filename_length = wide_string_length(
-					   filenames_wide[ filename_index ] );
+			                   filenames_wide[ filename_index ] );
 
 			filename_string_object = PyUnicode_FromWideChar(
-						  filenames_wide[ filename_index ],
-						  filename_length );
+			                          filenames_wide[ filename_index ],
+			                          filename_length );
 #else
 			filename_length = narrow_string_length(
 			                   filenames_narrow[ filename_index ] );
@@ -303,14 +304,14 @@ PyObject *pysmraw_glob(
 
 #if defined( HAVE_WIDE_SYSTEM_CHARACTER )
 		result = libsmraw_glob_wide_free(
-			  filenames_wide,
-			  number_of_filenames,
-			  &error );
+		          filenames_wide,
+		          number_of_filenames,
+		          &error );
 #else
 		result = libsmraw_glob_free(
-			  filenames_narrow,
-			  number_of_filenames,
-			  &error );
+		          filenames_narrow,
+		          number_of_filenames,
+		          &error );
 #endif
 		Py_END_ALLOW_THREADS
 
@@ -333,17 +334,17 @@ PyObject *pysmraw_glob(
 
 #if PY_MAJOR_VERSION >= 3
 	result = PyObject_IsInstance(
-		  string_object,
-		  (PyObject *) &PyBytes_Type );
+	          string_object,
+	          (PyObject *) &PyBytes_Type );
 #else
 	result = PyObject_IsInstance(
-		  string_object,
-		  (PyObject *) &PyString_Type );
+	          string_object,
+	          (PyObject *) &PyString_Type );
 #endif
 	if( result == -1 )
 	{
 		pysmraw_error_fetch_and_raise(
-	         PyExc_RuntimeError,
+		 PyExc_RuntimeError,
 		 "%s: unable to determine if string object is of type string.",
 		 function );
 
@@ -355,25 +356,25 @@ PyObject *pysmraw_glob(
 
 #if PY_MAJOR_VERSION >= 3
 		filename_narrow = PyBytes_AsString(
-				   string_object );
+		                   string_object );
 
 		filename_length = PyBytes_Size(
-				   string_object );
+		                   string_object );
 #else
 		filename_narrow = PyString_AsString(
-				   string_object );
+		                   string_object );
 
 		filename_length = PyString_Size(
-				   string_object );
+		                   string_object );
 #endif
 		Py_BEGIN_ALLOW_THREADS
 
 		result = libsmraw_glob(
-			  filename_narrow,
-			  filename_length,
-			  &filenames_narrow,
-			  &number_of_filenames,
-			  &error );
+		          filename_narrow,
+		          filename_length,
+		          &filenames_narrow,
+		          &number_of_filenames,
+		          &error );
 
 		Py_END_ALLOW_THREADS
 
@@ -391,20 +392,20 @@ PyObject *pysmraw_glob(
 			goto on_error;
 		}
 		list_object = PyList_New(
-			       (Py_ssize_t) number_of_filenames );
+		               (Py_ssize_t) number_of_filenames );
 
 		for( filename_index = 0;
 		     filename_index < number_of_filenames;
 		     filename_index++ )
 		{
 			filename_length = narrow_string_length(
-					   filenames_narrow[ filename_index ] );
+			                   filenames_narrow[ filename_index ] );
 
 			filename_string_object = PyUnicode_Decode(
-						  filenames_narrow[ filename_index ],
-						  filename_length,
-						  PyUnicode_GetDefaultEncoding(),
-						  NULL );
+			                          filenames_narrow[ filename_index ],
+			                          filename_length,
+			                          PyUnicode_GetDefaultEncoding(),
+			                          NULL );
 
 			if( filename_string_object == NULL )
 			{
@@ -434,9 +435,9 @@ PyObject *pysmraw_glob(
 		Py_BEGIN_ALLOW_THREADS
 
 		result = libsmraw_glob_free(
-			  filenames_narrow,
-			  number_of_filenames,
-			  &error );
+		          filenames_narrow,
+		          number_of_filenames,
+		          &error );
 
 		Py_END_ALLOW_THREADS
 

@@ -203,8 +203,8 @@ int smraw_test_handle_initialize(
 	int result                      = 0;
 
 #if defined( HAVE_SMRAW_TEST_MEMORY )
-	int number_of_malloc_fail_tests = 1;
-	int number_of_memset_fail_tests = 1;
+	int number_of_malloc_fail_tests = 8;
+	int number_of_memset_fail_tests = 2;
 	int test_number                 = 0;
 #endif
 
@@ -431,6 +431,8 @@ on_error:
 int smraw_test_handle_open(
      const system_character_t *source )
 {
+	char *empty_filenames[ 2 ];
+	char *short_filenames[ 1 ];
 	char narrow_source[ 256 ];
 
 	libcerror_error_t *error    = NULL;
@@ -439,6 +441,10 @@ int smraw_test_handle_open(
 	size_t narrow_source_length = 0;
 	int number_of_filenames     = 0;
 	int result                  = 0;
+
+	short_filenames[ 0 ] = "a.r";
+	empty_filenames[ 0 ] = "smraw_test_open.raw";
+	empty_filenames[ 1 ] = "";
 
 	/* Initialize test
 	 */
@@ -502,6 +508,122 @@ int smraw_test_handle_open(
 	 "error",
 	 error );
 
+	/* Test error cases before open
+	 */
+	result = libsmraw_handle_open(
+	          NULL,
+	          (char * const *) filenames,
+	          number_of_filenames,
+	          LIBSMRAW_OPEN_READ,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	SMRAW_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libsmraw_handle_open(
+	          handle,
+	          NULL,
+	          number_of_filenames,
+	          LIBSMRAW_OPEN_READ,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	SMRAW_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libsmraw_handle_open(
+	          handle,
+	          (char * const *) filenames,
+	          0,
+	          LIBSMRAW_OPEN_READ,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	SMRAW_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libsmraw_handle_open(
+	          handle,
+	          (char * const *) filenames,
+	          number_of_filenames,
+	          0,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	SMRAW_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libsmraw_handle_open(
+	          handle,
+	          short_filenames,
+	          1,
+	          LIBSMRAW_OPEN_READ,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	SMRAW_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libsmraw_handle_open(
+	          handle,
+	          empty_filenames,
+	          2,
+	          LIBSMRAW_OPEN_READ,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	SMRAW_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
 	/* Test open
 	 */
 	result = libsmraw_handle_open(
@@ -519,6 +641,27 @@ int smraw_test_handle_open(
 	SMRAW_TEST_ASSERT_IS_NULL(
 	 "error",
 	 error );
+
+	/* Test open when already opened
+	 */
+	result = libsmraw_handle_open(
+	          handle,
+	          (char * const *) filenames,
+	          number_of_filenames,
+	          LIBSMRAW_OPEN_READ,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	SMRAW_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
 
 	/* Clean up
 	 */
@@ -669,6 +812,84 @@ int smraw_test_handle_open_wide(
 	 "error",
 	 error );
 
+	/* Test error cases before open
+	 */
+	result = libsmraw_handle_open_wide(
+	          NULL,
+	          (wchar_t * const *) filenames,
+	          number_of_filenames,
+	          LIBSMRAW_OPEN_READ,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	SMRAW_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libsmraw_handle_open_wide(
+	          handle,
+	          NULL,
+	          number_of_filenames,
+	          LIBSMRAW_OPEN_READ,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	SMRAW_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libsmraw_handle_open_wide(
+	          handle,
+	          (wchar_t * const *) filenames,
+	          0,
+	          LIBSMRAW_OPEN_READ,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	SMRAW_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libsmraw_handle_open_wide(
+	          handle,
+	          (wchar_t * const *) filenames,
+	          number_of_filenames,
+	          0,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	SMRAW_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
 	/* Test open
 	 */
 	result = libsmraw_handle_open_wide(
@@ -686,6 +907,27 @@ int smraw_test_handle_open_wide(
 	SMRAW_TEST_ASSERT_IS_NULL(
 	 "error",
 	 error );
+
+	/* Test open when already opened
+	 */
+	result = libsmraw_handle_open_wide(
+	          handle,
+	          (wchar_t * const *) filenames,
+	          number_of_filenames,
+	          LIBSMRAW_OPEN_READ,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	SMRAW_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
 
 	/* Clean up
 	 */
@@ -825,13 +1067,13 @@ int smraw_test_handle_open_file_io_pool(
 	 result,
 	 1 );
 
-        SMRAW_TEST_ASSERT_IS_NOT_NULL(
-         "file_io_pool",
-         file_io_pool );
+	SMRAW_TEST_ASSERT_IS_NOT_NULL(
+	 "file_io_pool",
+	 file_io_pool );
 
-        SMRAW_TEST_ASSERT_IS_NULL(
-         "error",
-         error );
+	SMRAW_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
 
 	for( filename_index = 0;
 	     filename_index < number_of_filenames;
@@ -846,13 +1088,13 @@ int smraw_test_handle_open_file_io_pool(
 		 result,
 		 1 );
 
-	        SMRAW_TEST_ASSERT_IS_NOT_NULL(
-	         "file_io_handle",
-	         file_io_handle );
+		SMRAW_TEST_ASSERT_IS_NOT_NULL(
+		 "file_io_handle",
+		 file_io_handle );
 
-	        SMRAW_TEST_ASSERT_IS_NULL(
-	         "error",
-	         error );
+		SMRAW_TEST_ASSERT_IS_NULL(
+		 "error",
+		 error );
 
 		string_length = system_string_length(
 		                 filenames[ filename_index ] );
@@ -891,9 +1133,9 @@ int smraw_test_handle_open_file_io_pool(
 		 result,
 		 1 );
 
-	        SMRAW_TEST_ASSERT_IS_NULL(
-	         "error",
-	         error );
+		SMRAW_TEST_ASSERT_IS_NULL(
+		 "error",
+		 error );
 
 		file_io_handle = NULL;
 	}
@@ -913,6 +1155,26 @@ int smraw_test_handle_open_file_io_pool(
 	SMRAW_TEST_ASSERT_IS_NULL(
 	 "error",
 	 error );
+
+	/* Test error case with unsupported access flags before open
+	 */
+	result = libsmraw_handle_open_file_io_pool(
+	          handle,
+	          file_io_pool,
+	          0,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	SMRAW_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
 
 	/* Test open
 	 */
@@ -1036,12 +1298,12 @@ int smraw_test_handle_open_file_io_pool(
 	 1 );
 
 	SMRAW_TEST_ASSERT_IS_NULL(
-         "file_io_pool",
-         file_io_pool );
+	 "file_io_pool",
+	 file_io_pool );
 
-        SMRAW_TEST_ASSERT_IS_NULL(
-         "error",
-         error );
+	SMRAW_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
 
 #if defined( HAVE_WIDE_SYSTEM_CHARACTER )
 	result = libsmraw_glob_wide_free(
@@ -2765,18 +3027,16 @@ on_error:
 
 #endif /* defined( HAVE_WIDE_CHARACTER_TYPE ) */
 
-#if defined( TODO )
-
 /* Tests the libsmraw_handle_get_file_io_handle function
  * Returns 1 if successful or 0 if not
  */
 int smraw_test_handle_get_file_io_handle(
      libsmraw_handle_t *handle )
 {
-	libcerror_error_t *error        = NULL;
-	libbfio_handle_t file_io_handle = 0;
-	int file_io_handle_is_set       = 0;
-	int result                      = 0;
+	libcerror_error_t *error         = NULL;
+	libbfio_handle_t *file_io_handle = NULL;
+	int file_io_handle_is_set        = 0;
+	int result                       = 0;
 
 	/* Test regular cases
 	 */
@@ -2844,8 +3104,6 @@ on_error:
 	}
 	return( 0 );
 }
-
-#endif /* defined( TODO ) */
 
 /* Tests the libsmraw_handle_get_media_size function
  * Returns 1 if successful or 0 if not
@@ -3285,6 +3543,4299 @@ on_error:
 	return( 0 );
 }
 
+/* Tests the libsmraw_handle_set_maximum_number_of_open_handles function
+ * Returns 1 if successful or 0 if not
+ */
+int smraw_test_handle_set_maximum_number_of_open_handles(
+     libsmraw_handle_t *handle )
+{
+	libcerror_error_t *error = NULL;
+	int result               = 0;
+
+	/* Test error cases
+	 */
+	result = libsmraw_handle_set_maximum_number_of_open_handles(
+	          NULL,
+	          LIBBFIO_POOL_UNLIMITED_NUMBER_OF_OPEN_HANDLES,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	SMRAW_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Test regular cases
+	 */
+	result = libsmraw_handle_set_maximum_number_of_open_handles(
+	          handle,
+	          LIBBFIO_POOL_UNLIMITED_NUMBER_OF_OPEN_HANDLES,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	SMRAW_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	return( 0 );
+}
+
+/* Tests the libsmraw_handle_set_bytes_per_sector function
+ * Returns 1 if successful or 0 if not
+ */
+int smraw_test_handle_set_bytes_per_sector(
+     libsmraw_handle_t *handle )
+{
+	libcerror_error_t *error = NULL;
+	int result               = 0;
+
+	/* Test error cases
+	 */
+	result = libsmraw_handle_set_bytes_per_sector(
+	          NULL,
+	          512,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	SMRAW_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Test error cases
+	 * The media values cannot be changed on a handle opened for reading
+	 */
+	result = libsmraw_handle_set_bytes_per_sector(
+	          handle,
+	          512,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	SMRAW_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	return( 0 );
+}
+
+/* Tests the libsmraw_handle_set_media_type function
+ * Returns 1 if successful or 0 if not
+ */
+int smraw_test_handle_set_media_type(
+     libsmraw_handle_t *handle )
+{
+	libcerror_error_t *error = NULL;
+	int result               = 0;
+
+	/* Test error cases
+	 */
+	result = libsmraw_handle_set_media_type(
+	          NULL,
+	          LIBSMRAW_MEDIA_TYPE_FIXED,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	SMRAW_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Test error cases
+	 * The media values cannot be changed on a handle opened for reading
+	 */
+	result = libsmraw_handle_set_media_type(
+	          handle,
+	          LIBSMRAW_MEDIA_TYPE_FIXED,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	SMRAW_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	return( 0 );
+}
+
+/* Tests the libsmraw_handle_set_media_flags function
+ * Returns 1 if successful or 0 if not
+ */
+int smraw_test_handle_set_media_flags(
+     libsmraw_handle_t *handle )
+{
+	libcerror_error_t *error = NULL;
+	int result               = 0;
+
+	/* Test error cases
+	 */
+	result = libsmraw_handle_set_media_flags(
+	          NULL,
+	          LIBSMRAW_MEDIA_FLAG_PHYSICAL,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	SMRAW_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Test error cases
+	 * The media values cannot be changed on a handle opened for reading
+	 */
+	result = libsmraw_handle_set_media_flags(
+	          handle,
+	          LIBSMRAW_MEDIA_FLAG_PHYSICAL,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	SMRAW_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	return( 0 );
+}
+
+/* Tests the libsmraw_handle_set_segment_filename function
+ * Returns 1 if successful or 0 if not
+ */
+int smraw_test_handle_set_segment_filename(
+     libsmraw_handle_t *handle )
+{
+	libcerror_error_t *error = NULL;
+	int result               = 0;
+
+	/* Test error cases
+	 */
+	result = libsmraw_handle_set_segment_filename(
+	          NULL,
+	          "test_segment",
+	          12,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	SMRAW_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Test regular cases
+	 * The segment filename can be set only once per handle; depending on the
+	 * test order the basename might already be set
+	 */
+	result = libsmraw_handle_set_segment_filename(
+	          handle,
+	          "test_segment",
+	          12,
+	          &error );
+
+	if( result == 1 )
+	{
+		SMRAW_TEST_ASSERT_IS_NULL(
+		 "error",
+		 error );
+
+		/* A subsequent call fails because the basename is already set
+		 */
+		result = libsmraw_handle_set_segment_filename(
+		          handle,
+		          "test_segment",
+		          12,
+		          &error );
+
+		SMRAW_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 -1 );
+
+		SMRAW_TEST_ASSERT_IS_NOT_NULL(
+		 "error",
+		 error );
+
+		libcerror_error_free(
+		 &error );
+	}
+	else
+	{
+		SMRAW_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 -1 );
+
+		SMRAW_TEST_ASSERT_IS_NOT_NULL(
+		 "error",
+		 error );
+
+		libcerror_error_free(
+		 &error );
+	}
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	return( 0 );
+}
+
+#if defined( HAVE_WIDE_CHARACTER_TYPE )
+
+/* Tests the libsmraw_handle_set_segment_filename_wide function
+ * Returns 1 if successful or 0 if not
+ */
+int smraw_test_handle_set_segment_filename_wide(
+     libsmraw_handle_t *handle )
+{
+	libcerror_error_t *error = NULL;
+	int result               = 0;
+
+	/* Test error cases
+	 */
+	result = libsmraw_handle_set_segment_filename_wide(
+	          NULL,
+	          L"test_segment",
+	          12,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	SMRAW_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Test regular cases
+	 * The segment filename can be set only once per handle; depending on the
+	 * test order the basename might already be set
+	 */
+	result = libsmraw_handle_set_segment_filename_wide(
+	          handle,
+	          L"test_segment",
+	          12,
+	          &error );
+
+	if( result == 1 )
+	{
+		SMRAW_TEST_ASSERT_IS_NULL(
+		 "error",
+		 error );
+
+		/* A subsequent call fails because the basename is already set
+		 */
+		result = libsmraw_handle_set_segment_filename_wide(
+		          handle,
+		          L"test_segment",
+		          12,
+		          &error );
+
+		SMRAW_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 -1 );
+
+		SMRAW_TEST_ASSERT_IS_NOT_NULL(
+		 "error",
+		 error );
+
+		libcerror_error_free(
+		 &error );
+	}
+	else
+	{
+		SMRAW_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 -1 );
+
+		SMRAW_TEST_ASSERT_IS_NOT_NULL(
+		 "error",
+		 error );
+
+		libcerror_error_free(
+		 &error );
+	}
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	return( 0 );
+}
+
+#endif /* defined( HAVE_WIDE_CHARACTER_TYPE ) */
+
+/* Tests the libsmraw_handle_get_segment_filename function
+ * Returns 1 if successful or 0 if not
+ */
+int smraw_test_handle_get_segment_filename(
+     libsmraw_handle_t *handle )
+{
+	char filename[ SMRAW_TEST_HANDLE_READ_BUFFER_SIZE ];
+	libcerror_error_t *error = NULL;
+	int result               = 0;
+
+	/* Test error cases
+	 */
+	result = libsmraw_handle_get_segment_filename(
+	          NULL,
+	          filename,
+	          sizeof( filename ),
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	SMRAW_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Test regular cases
+	 * Note that this test assumes the segment filename was set by
+	 * smraw_test_handle_set_segment_filename
+	 */
+	result = libsmraw_handle_get_segment_filename(
+	          handle,
+	          filename,
+	          sizeof( filename ),
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	SMRAW_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "compare_result",
+	 narrow_string_compare(
+	  	filename,
+	  	"test_segment",
+	  	12 ),
+	 0 );
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	return( 0 );
+}
+
+#if defined( HAVE_WIDE_CHARACTER_TYPE )
+
+/* Tests the libsmraw_handle_get_segment_filename_wide function
+ * Returns 1 if successful or 0 if not
+ */
+int smraw_test_handle_get_segment_filename_wide(
+     libsmraw_handle_t *handle )
+{
+	wchar_t filename[ SMRAW_TEST_HANDLE_READ_BUFFER_SIZE ];
+	libcerror_error_t *error = NULL;
+	int result               = 0;
+
+	/* Test error cases
+	 */
+	result = libsmraw_handle_get_segment_filename_wide(
+	          NULL,
+	          filename,
+	          sizeof( filename ),
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	SMRAW_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Test regular cases
+	 * Note that this test assumes the segment filename was set by
+	 * smraw_test_handle_set_segment_filename_wide
+	 */
+	result = libsmraw_handle_get_segment_filename_wide(
+	          handle,
+	          filename,
+	          sizeof( filename ),
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	SMRAW_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "compare_result",
+	 wide_string_compare(
+	  	filename,
+	  	L"test_segment",
+	  	12 ),
+	 0 );
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	return( 0 );
+}
+
+#endif /* defined( HAVE_WIDE_CHARACTER_TYPE ) */
+
+/* Tests the libsmraw_handle_get_filename function
+ * Returns 1 if successful or 0 if not
+ */
+int smraw_test_handle_get_filename(
+     libsmraw_handle_t *handle )
+{
+	char filename[ SMRAW_TEST_HANDLE_READ_BUFFER_SIZE ];
+	libcerror_error_t *error = NULL;
+	int result               = 0;
+
+	/* Test error cases
+	 */
+	result = libsmraw_handle_get_filename(
+	          NULL,
+	          filename,
+	          sizeof( filename ),
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	SMRAW_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Test regular cases
+	 */
+	result = libsmraw_handle_get_filename(
+	          handle,
+	          filename,
+	          sizeof( filename ),
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	SMRAW_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	return( 0 );
+}
+
+#if defined( HAVE_WIDE_CHARACTER_TYPE )
+
+/* Tests the libsmraw_handle_get_filename_wide function
+ * Returns 1 if successful or 0 if not
+ */
+int smraw_test_handle_get_filename_wide(
+     libsmraw_handle_t *handle )
+{
+	wchar_t filename[ SMRAW_TEST_HANDLE_READ_BUFFER_SIZE ];
+	libcerror_error_t *error = NULL;
+	int result               = 0;
+
+	/* Test error cases
+	 */
+	result = libsmraw_handle_get_filename_wide(
+	          NULL,
+	          filename,
+	          sizeof( filename ),
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	SMRAW_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Test regular cases
+	 */
+	result = libsmraw_handle_get_filename_wide(
+	          handle,
+	          filename,
+	          sizeof( filename ),
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	SMRAW_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	return( 0 );
+}
+
+#endif /* defined( HAVE_WIDE_CHARACTER_TYPE ) */
+
+/* Tests the libsmraw_handle_write_buffer_at_offset function
+ * Returns 1 if successful or 0 if not
+ */
+int smraw_test_handle_write_buffer_at_offset(
+     libsmraw_handle_t *handle )
+{
+	uint8_t buffer[ SMRAW_TEST_HANDLE_READ_BUFFER_SIZE ];
+
+	libcerror_error_t *error = NULL;
+	ssize_t write_count      = 0;
+	int result               = 0;
+
+	/* Test error cases
+	 */
+	if( memory_set(
+	     buffer,
+	     0,
+	     sizeof( buffer ) ) == NULL )
+	{
+		goto on_error;
+	}
+	result = libsmraw_handle_write_buffer_at_offset(
+	          NULL,
+	          buffer,
+	          sizeof( buffer ),
+	          0,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	SMRAW_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Test error cases
+	 * The buffer cannot be written on a handle opened for reading
+	 */
+	write_count = libsmraw_handle_write_buffer_at_offset(
+	               handle,
+	               buffer,
+	               sizeof( buffer ),
+	               0,
+	               &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_SSIZE(
+	 "write_count",
+	 write_count,
+	 (ssize_t) -1 );
+
+	SMRAW_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	return( 0 );
+}
+
+/* Tests the libsmraw_handle_set_utf8_information_value function
+ * Returns 1 if successful or 0 if not
+ */
+int smraw_test_handle_set_utf8_information_value(
+     libsmraw_handle_t *handle )
+{
+	libcerror_error_t *error = NULL;
+	int result               = 0;
+
+	/* Test error cases
+	 */
+	result = libsmraw_handle_set_utf8_information_value(
+	          NULL,
+	          (uint8_t * const) "smraw_test_identifier",
+	          21,
+	          (uint8_t * const) "smraw_test_data",
+	          15,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	SMRAW_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Test error cases
+	 * The information values cannot be changed on a handle opened for reading
+	 */
+	result = libsmraw_handle_set_utf8_information_value(
+	          handle,
+	          (uint8_t * const) "smraw_test_identifier",
+	          21,
+	          (uint8_t * const) "smraw_test_data",
+	          15,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	SMRAW_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	return( 0 );
+}
+
+/* Tests the libsmraw_handle_set_utf16_information_value function
+ * Returns 1 if successful or 0 if not
+ */
+int smraw_test_handle_set_utf16_information_value(
+     libsmraw_handle_t *handle )
+{
+	libcerror_error_t *error = NULL;
+	int result               = 0;
+
+	/* Test error cases
+	 */
+	result = libsmraw_handle_set_utf16_information_value(
+	          NULL,
+	          (uint8_t * const) "smraw_test_identifier",
+	          21,
+	          (uint16_t * const) L"smraw_test_data",
+	          15,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	SMRAW_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Test error cases
+	 * The information values cannot be changed on a handle opened for reading
+	 */
+	result = libsmraw_handle_set_utf16_information_value(
+	          handle,
+	          (uint8_t * const) "smraw_test_identifier",
+	          21,
+	          (uint16_t * const) L"smraw_test_data",
+	          15,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	SMRAW_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	return( 0 );
+}
+
+/* Tests the libsmraw_handle_get_utf8_information_value_size function
+ * Returns 1 if successful or 0 if not
+ */
+int smraw_test_handle_get_utf8_information_value_size(
+     libsmraw_handle_t *handle )
+{
+	libcerror_error_t *error = NULL;
+	size_t utf8_string_size  = 0;
+	int result               = 0;
+
+	/* Test error cases
+	 */
+	result = libsmraw_handle_get_utf8_information_value_size(
+	          NULL,
+	          (uint8_t * const) "smraw_test_identifier",
+	          21,
+	          &utf8_string_size,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	SMRAW_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Test regular cases
+	 * The information value is not present on a handle opened for reading
+	 */
+	result = libsmraw_handle_get_utf8_information_value_size(
+	          handle,
+	          (uint8_t * const) "smraw_test_identifier",
+	          21,
+	          &utf8_string_size,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	SMRAW_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	return( 0 );
+}
+
+/* Tests the libsmraw_handle_get_utf8_information_value function
+ * Returns 1 if successful or 0 if not
+ */
+int smraw_test_handle_get_utf8_information_value(
+     libsmraw_handle_t *handle )
+{
+	uint8_t utf8_string[ 64 ];
+
+	libcerror_error_t *error = NULL;
+	int result               = 0;
+
+	/* Test error cases
+	 */
+	result = libsmraw_handle_get_utf8_information_value(
+	          NULL,
+	          (uint8_t * const) "smraw_test_identifier",
+	          21,
+	          utf8_string,
+	          sizeof( utf8_string ),
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	SMRAW_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Test regular cases
+	 * The information value is not present on a handle opened for reading
+	 */
+	result = libsmraw_handle_get_utf8_information_value(
+	          handle,
+	          (uint8_t * const) "smraw_test_identifier",
+	          21,
+	          utf8_string,
+	          sizeof( utf8_string ),
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	SMRAW_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	return( 0 );
+}
+
+/* Tests the libsmraw_handle_get_utf16_information_value_size function
+ * Returns 1 if successful or 0 if not
+ */
+int smraw_test_handle_get_utf16_information_value_size(
+     libsmraw_handle_t *handle )
+{
+	libcerror_error_t *error = NULL;
+	size_t utf16_string_size = 0;
+	int result               = 0;
+
+	/* Test error cases
+	 */
+	result = libsmraw_handle_get_utf16_information_value_size(
+	          NULL,
+	          (uint8_t * const) "smraw_test_identifier",
+	          21,
+	          &utf16_string_size,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	SMRAW_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Test regular cases
+	 * The information value is not present on a handle opened for reading
+	 */
+	result = libsmraw_handle_get_utf16_information_value_size(
+	          handle,
+	          (uint8_t * const) "smraw_test_identifier",
+	          21,
+	          &utf16_string_size,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	SMRAW_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	return( 0 );
+}
+
+/* Tests the libsmraw_handle_get_utf16_information_value function
+ * Returns 1 if successful or 0 if not
+ */
+int smraw_test_handle_get_utf16_information_value(
+     libsmraw_handle_t *handle )
+{
+	uint16_t utf16_string[ 64 ];
+
+	libcerror_error_t *error = NULL;
+	int result               = 0;
+
+	/* Test error cases
+	 */
+	result = libsmraw_handle_get_utf16_information_value(
+	          NULL,
+	          (uint8_t * const) "smraw_test_identifier",
+	          21,
+	          utf16_string,
+	          sizeof( utf16_string ),
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	SMRAW_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Test regular cases
+	 * The information value is not present on a handle opened for reading
+	 */
+	result = libsmraw_handle_get_utf16_information_value(
+	          handle,
+	          (uint8_t * const) "smraw_test_identifier",
+	          21,
+	          utf16_string,
+	          sizeof( utf16_string ),
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	SMRAW_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	return( 0 );
+}
+
+/* Tests the libsmraw_handle_get_information_value_identifier_size function
+ * Returns 1 if successful or 0 if not
+ */
+int smraw_test_handle_get_information_value_identifier_size(
+     libsmraw_handle_t *handle )
+{
+	libcerror_error_t *error = NULL;
+	size_t identifier_size   = 0;
+	int result               = 0;
+
+	/* Test error cases
+	 */
+	result = libsmraw_handle_get_information_value_identifier_size(
+	          NULL,
+	          0,
+	          &identifier_size,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	SMRAW_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Test error cases
+	 * No information values are present on a handle opened for reading
+	 */
+	result = libsmraw_handle_get_information_value_identifier_size(
+	          handle,
+	          0,
+	          &identifier_size,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	SMRAW_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	return( 0 );
+}
+
+/* Tests the libsmraw_handle_get_information_value_identifier function
+ * Returns 1 if successful or 0 if not
+ */
+int smraw_test_handle_get_information_value_identifier(
+     libsmraw_handle_t *handle )
+{
+	uint8_t identifier[ 64 ];
+
+	libcerror_error_t *error = NULL;
+	int result               = 0;
+
+	/* Test error cases
+	 */
+	result = libsmraw_handle_get_information_value_identifier(
+	          NULL,
+	          0,
+	          identifier,
+	          sizeof( identifier ),
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	SMRAW_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Test error cases
+	 * No information values are present on a handle opened for reading
+	 */
+	result = libsmraw_handle_get_information_value_identifier(
+	          handle,
+	          0,
+	          identifier,
+	          sizeof( identifier ),
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	SMRAW_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	return( 0 );
+}
+
+/* Tests the libsmraw_handle_set_utf8_integrity_hash_value function
+ * Returns 1 if successful or 0 if not
+ */
+int smraw_test_handle_set_utf8_integrity_hash_value(
+     libsmraw_handle_t *handle )
+{
+	libcerror_error_t *error = NULL;
+	int result               = 0;
+
+	/* Test error cases
+	 */
+	result = libsmraw_handle_set_utf8_integrity_hash_value(
+	          NULL,
+	          (uint8_t * const) "smraw_test_identifier",
+	          21,
+	          (uint8_t * const) "smraw_test_data",
+	          15,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	SMRAW_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Test error cases
+	 * The integrity hash values cannot be changed on a handle opened for reading
+	 */
+	result = libsmraw_handle_set_utf8_integrity_hash_value(
+	          handle,
+	          (uint8_t * const) "smraw_test_identifier",
+	          21,
+	          (uint8_t * const) "smraw_test_data",
+	          15,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	SMRAW_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	return( 0 );
+}
+
+/* Tests the libsmraw_handle_set_utf16_integrity_hash_value function
+ * Returns 1 if successful or 0 if not
+ */
+int smraw_test_handle_set_utf16_integrity_hash_value(
+     libsmraw_handle_t *handle )
+{
+	libcerror_error_t *error = NULL;
+	int result               = 0;
+
+	/* Test error cases
+	 */
+	result = libsmraw_handle_set_utf16_integrity_hash_value(
+	          NULL,
+	          (uint8_t * const) "smraw_test_identifier",
+	          21,
+	          (uint16_t * const) L"smraw_test_data",
+	          15,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	SMRAW_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Test error cases
+	 * The integrity hash values cannot be changed on a handle opened for reading
+	 */
+	result = libsmraw_handle_set_utf16_integrity_hash_value(
+	          handle,
+	          (uint8_t * const) "smraw_test_identifier",
+	          21,
+	          (uint16_t * const) L"smraw_test_data",
+	          15,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	SMRAW_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	return( 0 );
+}
+
+/* Tests the libsmraw_handle_get_utf8_integrity_hash_value_size function
+ * Returns 1 if successful or 0 if not
+ */
+int smraw_test_handle_get_utf8_integrity_hash_value_size(
+     libsmraw_handle_t *handle )
+{
+	libcerror_error_t *error = NULL;
+	size_t utf8_string_size  = 0;
+	int result               = 0;
+
+	/* Test error cases
+	 */
+	result = libsmraw_handle_get_utf8_integrity_hash_value_size(
+	          NULL,
+	          (uint8_t * const) "smraw_test_identifier",
+	          21,
+	          &utf8_string_size,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	SMRAW_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Test regular cases
+	 * The integrity hash value is not present on a handle opened for reading
+	 */
+	result = libsmraw_handle_get_utf8_integrity_hash_value_size(
+	          handle,
+	          (uint8_t * const) "smraw_test_identifier",
+	          21,
+	          &utf8_string_size,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	SMRAW_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	return( 0 );
+}
+
+/* Tests the libsmraw_handle_get_utf8_integrity_hash_value function
+ * Returns 1 if successful or 0 if not
+ */
+int smraw_test_handle_get_utf8_integrity_hash_value(
+     libsmraw_handle_t *handle )
+{
+	uint8_t utf8_string[ 64 ];
+
+	libcerror_error_t *error = NULL;
+	int result               = 0;
+
+	/* Test error cases
+	 */
+	result = libsmraw_handle_get_utf8_integrity_hash_value(
+	          NULL,
+	          (uint8_t * const) "smraw_test_identifier",
+	          21,
+	          utf8_string,
+	          sizeof( utf8_string ),
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	SMRAW_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Test regular cases
+	 * The integrity hash value is not present on a handle opened for reading
+	 */
+	result = libsmraw_handle_get_utf8_integrity_hash_value(
+	          handle,
+	          (uint8_t * const) "smraw_test_identifier",
+	          21,
+	          utf8_string,
+	          sizeof( utf8_string ),
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	SMRAW_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	return( 0 );
+}
+
+/* Tests the libsmraw_handle_get_utf16_integrity_hash_value_size function
+ * Returns 1 if successful or 0 if not
+ */
+int smraw_test_handle_get_utf16_integrity_hash_value_size(
+     libsmraw_handle_t *handle )
+{
+	libcerror_error_t *error = NULL;
+	size_t utf16_string_size = 0;
+	int result               = 0;
+
+	/* Test error cases
+	 */
+	result = libsmraw_handle_get_utf16_integrity_hash_value_size(
+	          NULL,
+	          (uint8_t * const) "smraw_test_identifier",
+	          21,
+	          &utf16_string_size,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	SMRAW_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Test regular cases
+	 * The integrity hash value is not present on a handle opened for reading
+	 */
+	result = libsmraw_handle_get_utf16_integrity_hash_value_size(
+	          handle,
+	          (uint8_t * const) "smraw_test_identifier",
+	          21,
+	          &utf16_string_size,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	SMRAW_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	return( 0 );
+}
+
+/* Tests the libsmraw_handle_get_utf16_integrity_hash_value function
+ * Returns 1 if successful or 0 if not
+ */
+int smraw_test_handle_get_utf16_integrity_hash_value(
+     libsmraw_handle_t *handle )
+{
+	uint16_t utf16_string[ 64 ];
+
+	libcerror_error_t *error = NULL;
+	int result               = 0;
+
+	/* Test error cases
+	 */
+	result = libsmraw_handle_get_utf16_integrity_hash_value(
+	          NULL,
+	          (uint8_t * const) "smraw_test_identifier",
+	          21,
+	          utf16_string,
+	          sizeof( utf16_string ),
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	SMRAW_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Test regular cases
+	 * The integrity hash value is not present on a handle opened for reading
+	 */
+	result = libsmraw_handle_get_utf16_integrity_hash_value(
+	          handle,
+	          (uint8_t * const) "smraw_test_identifier",
+	          21,
+	          utf16_string,
+	          sizeof( utf16_string ),
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	SMRAW_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	return( 0 );
+}
+
+/* Tests the libsmraw_handle_get_integrity_hash_value_identifier_size function
+ * Returns 1 if successful or 0 if not
+ */
+int smraw_test_handle_get_integrity_hash_value_identifier_size(
+     libsmraw_handle_t *handle )
+{
+	libcerror_error_t *error = NULL;
+	size_t identifier_size   = 0;
+	int result               = 0;
+
+	/* Test error cases
+	 */
+	result = libsmraw_handle_get_integrity_hash_value_identifier_size(
+	          NULL,
+	          0,
+	          &identifier_size,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	SMRAW_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Test error cases
+	 * No integrity hash values are present on a handle opened for reading
+	 */
+	result = libsmraw_handle_get_integrity_hash_value_identifier_size(
+	          handle,
+	          0,
+	          &identifier_size,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	SMRAW_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	return( 0 );
+}
+
+/* Tests the libsmraw_handle_get_integrity_hash_value_identifier function
+ * Returns 1 if successful or 0 if not
+ */
+int smraw_test_handle_get_integrity_hash_value_identifier(
+     libsmraw_handle_t *handle )
+{
+	uint8_t identifier[ 64 ];
+
+	libcerror_error_t *error = NULL;
+	int result               = 0;
+
+	/* Test error cases
+	 */
+	result = libsmraw_handle_get_integrity_hash_value_identifier(
+	          NULL,
+	          0,
+	          identifier,
+	          sizeof( identifier ),
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	SMRAW_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Test error cases
+	 * No integrity hash values are present on a handle opened for reading
+	 */
+	result = libsmraw_handle_get_integrity_hash_value_identifier(
+	          handle,
+	          0,
+	          identifier,
+	          sizeof( identifier ),
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	SMRAW_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	return( 0 );
+}
+
+#if defined( __GNUC__ ) && !defined( LIBSMRAW_DLL_IMPORT )
+
+/* Tests the libsmraw_handle_read_information_file function
+ * Returns 1 if successful or 0 if not
+ */
+int smraw_test_handle_read_information_file(
+     void )
+{
+	char *filenames[ 1 ];
+	uint8_t utf8_string[ 64 ];
+
+	FILE *file_stream         = NULL;
+	libcerror_error_t *error  = NULL;
+	libsmraw_handle_t *handle = NULL;
+	size_t utf8_string_size   = 0;
+	uint8_t media_flags       = 0;
+	uint8_t media_type        = 0;
+	int number_of_values      = 0;
+	int result                = 0;
+
+	filenames[ 0 ] = "smraw_test_handle_info.raw";
+
+	/* Test error cases
+	 */
+	result = libsmraw_handle_read_information_file(
+	          NULL,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	SMRAW_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Initialize a fresh handle without an information file
+	 */
+	result = libsmraw_handle_initialize(
+	          &handle,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	SMRAW_TEST_ASSERT_IS_NOT_NULL(
+	 "handle",
+	 handle );
+
+	SMRAW_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libsmraw_handle_read_information_file(
+	          (libsmraw_internal_handle_t *) handle,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	SMRAW_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Create a test raw file and matching information file
+	 */
+	file_stream = file_stream_open(
+	               "smraw_test_handle_info.raw",
+	               FILE_STREAM_OPEN_WRITE );
+
+	SMRAW_TEST_ASSERT_IS_NOT_NULL(
+	 "file_stream",
+	 file_stream );
+
+	if( fprintf(
+	     file_stream,
+	     "0123456789abcdef" ) < 0 )
+	{
+		goto on_error;
+	}
+	file_stream_close(
+	 file_stream );
+
+	file_stream = NULL;
+
+	file_stream = file_stream_open(
+	               "smraw_test_handle_info.raw.info",
+	               FILE_STREAM_OPEN_WRITE );
+
+	SMRAW_TEST_ASSERT_IS_NOT_NULL(
+	 "file_stream",
+	 file_stream );
+
+	if( fprintf(
+	     file_stream,
+	     "<media_values>\n"
+	     "\t<media_type>fixed</media_type>\n"
+	     "\t<media_flags>physical</media_flags>\n"
+	     "</media_values>\n"
+	     "\n"
+	     "<information_values>\n"
+	     "\t<description>test_image</description>\n"
+	     "</information_values>\n"
+	     "\n"
+	     "<integrity_hash_values>\n"
+	     "\t<md5>d41d8cd98f00b204e9800998ecf8427e</md5>\n"
+	     "</integrity_hash_values>\n" ) < 0 )
+	{
+		goto on_error;
+	}
+	file_stream_close(
+	 file_stream );
+
+	file_stream = NULL;
+
+	/* Open the raw file so libsmraw_handle_read_information_file reads all sections
+	 */
+	result = libsmraw_handle_open(
+	          handle,
+	          filenames,
+	          1,
+	          LIBSMRAW_OPEN_READ,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	SMRAW_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libsmraw_handle_get_media_type(
+	          handle,
+	          &media_type,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	SMRAW_TEST_ASSERT_EQUAL_UINT8(
+	 "media_type",
+	 media_type,
+	 LIBSMRAW_MEDIA_TYPE_FIXED );
+
+	SMRAW_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libsmraw_handle_get_media_flags(
+	          handle,
+	          &media_flags,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	SMRAW_TEST_ASSERT_EQUAL_UINT8(
+	 "media_flags",
+	 media_flags,
+	 LIBSMRAW_MEDIA_FLAG_PHYSICAL );
+
+	SMRAW_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libsmraw_handle_get_number_of_information_values(
+	          handle,
+	          &number_of_values,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "number_of_values",
+	 number_of_values,
+	 1 );
+
+	SMRAW_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libsmraw_handle_get_number_of_integrity_hash_values(
+	          handle,
+	          &number_of_values,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "number_of_values",
+	 number_of_values,
+	 1 );
+
+	SMRAW_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libsmraw_handle_get_utf8_information_value_size(
+	          handle,
+	          (uint8_t *) "description",
+	          11,
+	          &utf8_string_size,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	SMRAW_TEST_ASSERT_EQUAL_SIZE(
+	 "utf8_string_size",
+	 utf8_string_size,
+	 (size_t) 11 );
+
+	SMRAW_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libsmraw_handle_get_utf8_information_value(
+	          handle,
+	          (uint8_t *) "description",
+	          11,
+	          utf8_string,
+	          sizeof( utf8_string ),
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	SMRAW_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libsmraw_handle_get_utf8_integrity_hash_value_size(
+	          handle,
+	          (uint8_t *) "md5",
+	          3,
+	          &utf8_string_size,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	SMRAW_TEST_ASSERT_EQUAL_SIZE(
+	 "utf8_string_size",
+	 utf8_string_size,
+	 (size_t) 33 );
+
+	SMRAW_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libsmraw_handle_get_utf8_integrity_hash_value(
+	          handle,
+	          (uint8_t *) "md5",
+	          3,
+	          utf8_string,
+	          sizeof( utf8_string ),
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	SMRAW_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Clean up
+	 */
+	result = libsmraw_handle_close(
+	          handle,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	SMRAW_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libsmraw_handle_free(
+	          &handle,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	SMRAW_TEST_ASSERT_IS_NULL(
+	 "handle",
+	 handle );
+
+	SMRAW_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	if( file_stream != NULL )
+	{
+		file_stream_close(
+		 file_stream );
+	}
+	if( handle != NULL )
+	{
+		libsmraw_handle_free(
+		 &handle,
+		 NULL );
+	}
+	return( 0 );
+}
+
+#endif /* defined( __GNUC__ ) && !defined( LIBSMRAW_DLL_IMPORT ) */
+
+/* Tests the libsmraw_handle_write_buffer function
+ * Returns 1 if successful or 0 if not
+ */
+int smraw_test_handle_write_buffer(
+     libsmraw_handle_t *handle )
+{
+	char *filenames[ 1 ];
+	char *read_filenames[ 1 ];
+	uint8_t read_buffer[ 64 ];
+	uint8_t write_buffer[ 64 ];
+
+	libcerror_error_t *error        = NULL;
+	libsmraw_handle_t *write_handle = NULL;
+	ssize_t read_count              = 0;
+	ssize_t write_count             = 0;
+	int result                      = 0;
+
+	filenames[ 0 ]      = "smraw_test_handle_write_buf";
+	read_filenames[ 0 ] = "smraw_test_handle_write_buf.raw";
+
+	if( memory_set(
+	     write_buffer,
+	     0x5a,
+	     sizeof( write_buffer ) ) == NULL )
+	{
+		goto on_error;
+	}
+	/* Test error cases
+	 */
+	write_count = libsmraw_handle_write_buffer(
+	               NULL,
+	               write_buffer,
+	               sizeof( write_buffer ),
+	               &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_SSIZE(
+	 "write_count",
+	 write_count,
+	 (ssize_t) -1 );
+
+	SMRAW_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	write_count = libsmraw_handle_write_buffer(
+	               handle,
+	               NULL,
+	               sizeof( write_buffer ),
+	               &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_SSIZE(
+	 "write_count",
+	 write_count,
+	 (ssize_t) -1 );
+
+	SMRAW_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	write_count = libsmraw_handle_write_buffer(
+	               handle,
+	               write_buffer,
+	               (size_t) SSIZE_MAX + 1,
+	               &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_SSIZE(
+	 "write_count",
+	 write_count,
+	 (ssize_t) -1 );
+
+	SMRAW_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Writing to a read-only handle fails
+	 */
+	write_count = libsmraw_handle_write_buffer(
+	               handle,
+	               write_buffer,
+	               sizeof( write_buffer ),
+	               &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_SSIZE(
+	 "write_count",
+	 write_count,
+	 (ssize_t) -1 );
+
+	SMRAW_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Test regular write and write_buffer_at_offset on a writable handle
+	 */
+	result = libsmraw_handle_initialize(
+	          &write_handle,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	SMRAW_TEST_ASSERT_IS_NOT_NULL(
+	 "write_handle",
+	 write_handle );
+
+	SMRAW_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libsmraw_handle_set_media_size(
+	          write_handle,
+	          128,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	SMRAW_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libsmraw_handle_open(
+	          write_handle,
+	          filenames,
+	          1,
+	          LIBSMRAW_OPEN_WRITE,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	SMRAW_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	write_count = libsmraw_handle_write_buffer(
+	               write_handle,
+	               write_buffer,
+	               sizeof( write_buffer ),
+	               &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_SSIZE(
+	 "write_count",
+	 write_count,
+	 (ssize_t) sizeof( write_buffer ) );
+
+	SMRAW_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	write_count = libsmraw_handle_write_buffer_at_offset(
+	               write_handle,
+	               write_buffer,
+	               sizeof( write_buffer ),
+	               (off64_t) sizeof( write_buffer ),
+	               &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_SSIZE(
+	 "write_count",
+	 write_count,
+	 (ssize_t) sizeof( write_buffer ) );
+
+	SMRAW_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libsmraw_handle_close(
+	          write_handle,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	SMRAW_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Reopen for reading and verify written data
+	 */
+	result = libsmraw_handle_open(
+	          write_handle,
+	          read_filenames,
+	          1,
+	          LIBSMRAW_OPEN_READ,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	SMRAW_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	read_count = libsmraw_handle_read_buffer(
+	              write_handle,
+	              read_buffer,
+	              sizeof( read_buffer ),
+	              &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_SSIZE(
+	 "read_count",
+	 read_count,
+	 (ssize_t) sizeof( read_buffer ) );
+
+	SMRAW_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "compare_result",
+	 memory_compare(
+	  read_buffer,
+	  write_buffer,
+	  sizeof( read_buffer ) ),
+	 0 );
+
+	result = libsmraw_handle_close(
+	          write_handle,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	SMRAW_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libsmraw_handle_free(
+	          &write_handle,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	SMRAW_TEST_ASSERT_IS_NULL(
+	 "write_handle",
+	 write_handle );
+
+	SMRAW_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	if( write_handle != NULL )
+	{
+		libsmraw_handle_free(
+		 &write_handle,
+		 NULL );
+	}
+	return( 0 );
+}
+
+/* Tests the libsmraw_handle_set_maximum_segment_size function
+ * Returns 1 if successful or 0 if not
+ */
+int smraw_test_handle_set_maximum_segment_size(
+     libsmraw_handle_t *open_handle )
+{
+	libcerror_error_t *error      = NULL;
+	libsmraw_handle_t *handle     = NULL;
+	size64_t maximum_segment_size = 0;
+	int result                    = 0;
+
+	/* Test error cases
+	 */
+	result = libsmraw_handle_set_maximum_segment_size(
+	          NULL,
+	          4096,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	SMRAW_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Initialize test
+	 */
+	result = libsmraw_handle_initialize(
+	          &handle,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	SMRAW_TEST_ASSERT_IS_NOT_NULL(
+	 "handle",
+	 handle );
+
+	SMRAW_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Test regular cases
+	 */
+	result = libsmraw_handle_set_maximum_segment_size(
+	          handle,
+	          4096,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	SMRAW_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libsmraw_handle_get_maximum_segment_size(
+	          handle,
+	          &maximum_segment_size,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	SMRAW_TEST_ASSERT_EQUAL_UINT64(
+	 "maximum_segment_size",
+	 (uint64_t) maximum_segment_size,
+	 (uint64_t) 4096 );
+
+	SMRAW_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libsmraw_handle_set_maximum_segment_size(
+	          handle,
+	          0,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	SMRAW_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Setting maximum segment size on an opened handle fails
+	 */
+	result = libsmraw_handle_set_maximum_segment_size(
+	          open_handle,
+	          4096,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	SMRAW_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Clean up
+	 */
+	result = libsmraw_handle_free(
+	          &handle,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	SMRAW_TEST_ASSERT_IS_NULL(
+	 "handle",
+	 handle );
+
+	SMRAW_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	if( handle != NULL )
+	{
+		libsmraw_handle_free(
+		 &handle,
+		 NULL );
+	}
+	return( 0 );
+}
+
+/* Tests the libsmraw_handle_set_media_size function
+ * Returns 1 if successful or 0 if not
+ */
+int smraw_test_handle_set_media_size(
+     libsmraw_handle_t *open_handle )
+{
+	char *filenames[ 1 ];
+
+	libcerror_error_t *error  = NULL;
+	libsmraw_handle_t *handle = NULL;
+	size64_t media_size       = 0;
+	int result                = 0;
+
+	filenames[ 0 ] = "smraw_test_handle_media_size";
+
+	/* Test error cases
+	 */
+	result = libsmraw_handle_set_media_size(
+	          NULL,
+	          4096,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	SMRAW_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Setting media size on an opened handle fails
+	 */
+	result = libsmraw_handle_set_media_size(
+	          open_handle,
+	          4096,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	SMRAW_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Test regular case on a freshly initialized handle
+	 */
+	result = libsmraw_handle_initialize(
+	          &handle,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	SMRAW_TEST_ASSERT_IS_NOT_NULL(
+	 "handle",
+	 handle );
+
+	SMRAW_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libsmraw_handle_set_media_size(
+	          handle,
+	          4096,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	SMRAW_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Calling get_media_size before open returns -1
+	 */
+	result = libsmraw_handle_get_media_size(
+	          handle,
+	          &media_size,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	SMRAW_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libsmraw_handle_open(
+	          handle,
+	          filenames,
+	          1,
+	          LIBSMRAW_OPEN_WRITE,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	SMRAW_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libsmraw_handle_get_media_size(
+	          handle,
+	          &media_size,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	SMRAW_TEST_ASSERT_EQUAL_UINT64(
+	 "media_size",
+	 (uint64_t) media_size,
+	 (uint64_t) 4096 );
+
+	SMRAW_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libsmraw_handle_close(
+	          handle,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	SMRAW_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Clean up
+	 */
+	result = libsmraw_handle_free(
+	          &handle,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	SMRAW_TEST_ASSERT_IS_NULL(
+	 "handle",
+	 handle );
+
+	SMRAW_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	if( handle != NULL )
+	{
+		libsmraw_handle_free(
+		 &handle,
+		 NULL );
+	}
+	return( 0 );
+}
+
+/* Tests setting and retrieving media, information and integrity hash values
+ * Returns 1 if successful or 0 if not
+ */
+int smraw_test_handle_metadata_values(
+     void )
+{
+	char *filenames[ 1 ];
+	char filename[ 64 ];
+	uint8_t buffer[ 8 ];
+	uint8_t identifier[ 64 ];
+	uint8_t utf8_string[ 64 ];
+	uint16_t utf16_input[ 4 ];
+	uint16_t utf16_input2[ 4 ];
+	uint16_t utf16_string[ 64 ];
+
+	libcerror_error_t *error  = NULL;
+	libsmraw_handle_t *handle = NULL;
+	size_t filename_size      = 0;
+	size_t identifier_size    = 0;
+	size_t utf8_string_size   = 0;
+	size_t utf16_string_size  = 0;
+	ssize_t read_count        = 0;
+	ssize_t write_count       = 0;
+	uint32_t bytes_per_sector = 0;
+	uint8_t media_flags       = 0;
+	uint8_t media_type        = 0;
+	int number_of_values      = 0;
+	int result                = 0;
+
+	filenames[ 0 ]    = "smraw_test_handle_metadata";
+
+	if( memory_set(
+	     buffer,
+	     0x41,
+	     sizeof( buffer ) ) == NULL )
+	{
+		goto on_error;
+	}
+	utf16_input[ 0 ]  = (uint16_t) 'a';
+	utf16_input[ 1 ]  = (uint16_t) 'b';
+	utf16_input[ 2 ]  = (uint16_t) 'c';
+	utf16_input[ 3 ]  = 0;
+
+	utf16_input2[ 0 ] = (uint16_t) 'x';
+	utf16_input2[ 1 ] = (uint16_t) 'y';
+	utf16_input2[ 2 ] = (uint16_t) 'z';
+	utf16_input2[ 3 ] = 0;
+
+	/* Initialize a fresh handle where values can be modified
+	 */
+	result = libsmraw_handle_initialize(
+	          &handle,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	SMRAW_TEST_ASSERT_IS_NOT_NULL(
+	 "handle",
+	 handle );
+
+	SMRAW_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Test error cases on unopened handle (missing file_io_pool)
+	 */
+	result = libsmraw_handle_close(
+	          handle,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	SMRAW_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	read_count = libsmraw_handle_read_buffer(
+	              handle,
+	              buffer,
+	              sizeof( buffer ),
+	              &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_SSIZE(
+	 "read_count",
+	 read_count,
+	 (ssize_t) -1 );
+
+	SMRAW_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	write_count = libsmraw_handle_write_buffer(
+	               handle,
+	               buffer,
+	               sizeof( buffer ),
+	               &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_SSIZE(
+	 "write_count",
+	 write_count,
+	 (ssize_t) -1 );
+
+	SMRAW_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libsmraw_handle_get_filename_size(
+	          handle,
+	          &filename_size,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	SMRAW_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libsmraw_handle_get_filename(
+	          handle,
+	          filename,
+	          sizeof( filename ),
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	SMRAW_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libsmraw_handle_get_media_type(
+	          handle,
+	          &media_type,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	SMRAW_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libsmraw_handle_get_media_flags(
+	          handle,
+	          &media_flags,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	SMRAW_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libsmraw_handle_get_information_value_identifier_size(
+	          handle,
+	          0,
+	          &identifier_size,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	SMRAW_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libsmraw_handle_get_information_value_identifier(
+	          handle,
+	          0,
+	          identifier,
+	          sizeof( identifier ),
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	SMRAW_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libsmraw_handle_get_utf8_information_value_size(
+	          handle,
+	          (uint8_t *) "desc",
+	          4,
+	          &utf8_string_size,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	SMRAW_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libsmraw_handle_get_utf8_information_value(
+	          handle,
+	          (uint8_t *) "desc",
+	          4,
+	          utf8_string,
+	          sizeof( utf8_string ),
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	SMRAW_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libsmraw_handle_get_utf16_information_value_size(
+	          handle,
+	          (uint8_t *) "case",
+	          4,
+	          &utf16_string_size,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	SMRAW_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libsmraw_handle_get_utf16_information_value(
+	          handle,
+	          (uint8_t *) "case",
+	          4,
+	          utf16_string,
+	          64,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	SMRAW_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libsmraw_handle_get_integrity_hash_value_identifier_size(
+	          handle,
+	          0,
+	          &identifier_size,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	SMRAW_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libsmraw_handle_get_integrity_hash_value_identifier(
+	          handle,
+	          0,
+	          identifier,
+	          sizeof( identifier ),
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	SMRAW_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libsmraw_handle_get_utf8_integrity_hash_value_size(
+	          handle,
+	          (uint8_t *) "md5",
+	          3,
+	          &utf8_string_size,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	SMRAW_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libsmraw_handle_get_utf8_integrity_hash_value(
+	          handle,
+	          (uint8_t *) "md5",
+	          3,
+	          utf8_string,
+	          sizeof( utf8_string ),
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	SMRAW_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libsmraw_handle_get_utf16_integrity_hash_value_size(
+	          handle,
+	          (uint8_t *) "sha1",
+	          4,
+	          &utf16_string_size,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	SMRAW_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libsmraw_handle_get_utf16_integrity_hash_value(
+	          handle,
+	          (uint8_t *) "sha1",
+	          4,
+	          utf16_string,
+	          64,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	SMRAW_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Open handle for write so file_io_pool is set while values remain writable
+	 */
+	result = libsmraw_handle_open(
+	          handle,
+	          filenames,
+	          1,
+	          LIBSMRAW_OPEN_WRITE,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	SMRAW_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Test bytes_per_sector set, get and update
+	 */
+	result = libsmraw_handle_set_bytes_per_sector(
+	          handle,
+	          512,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	SMRAW_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libsmraw_handle_get_bytes_per_sector(
+	          handle,
+	          &bytes_per_sector,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	SMRAW_TEST_ASSERT_EQUAL_UINT32(
+	 "bytes_per_sector",
+	 bytes_per_sector,
+	 (uint32_t) 512 );
+
+	SMRAW_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libsmraw_handle_set_bytes_per_sector(
+	          handle,
+	          4096,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	SMRAW_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libsmraw_handle_get_bytes_per_sector(
+	          handle,
+	          &bytes_per_sector,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	SMRAW_TEST_ASSERT_EQUAL_UINT32(
+	 "bytes_per_sector",
+	 bytes_per_sector,
+	 (uint32_t) 4096 );
+
+	SMRAW_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Test media_type set and get for all supported types + unsupported
+	 */
+	result = libsmraw_handle_set_media_type(
+	          handle,
+	          LIBSMRAW_MEDIA_TYPE_FIXED,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	SMRAW_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libsmraw_handle_get_media_type(
+	          handle,
+	          &media_type,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	SMRAW_TEST_ASSERT_EQUAL_UINT8(
+	 "media_type",
+	 media_type,
+	 LIBSMRAW_MEDIA_TYPE_FIXED );
+
+	SMRAW_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libsmraw_handle_set_media_type(
+	          handle,
+	          LIBSMRAW_MEDIA_TYPE_MEMORY,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	SMRAW_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libsmraw_handle_get_media_type(
+	          handle,
+	          &media_type,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	SMRAW_TEST_ASSERT_EQUAL_UINT8(
+	 "media_type",
+	 media_type,
+	 LIBSMRAW_MEDIA_TYPE_MEMORY );
+
+	SMRAW_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libsmraw_handle_set_media_type(
+	          handle,
+	          LIBSMRAW_MEDIA_TYPE_OPTICAL,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	SMRAW_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libsmraw_handle_get_media_type(
+	          handle,
+	          &media_type,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	SMRAW_TEST_ASSERT_EQUAL_UINT8(
+	 "media_type",
+	 media_type,
+	 LIBSMRAW_MEDIA_TYPE_OPTICAL );
+
+	SMRAW_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libsmraw_handle_set_media_type(
+	          handle,
+	          LIBSMRAW_MEDIA_TYPE_REMOVABLE,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	SMRAW_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libsmraw_handle_get_media_type(
+	          handle,
+	          &media_type,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	SMRAW_TEST_ASSERT_EQUAL_UINT8(
+	 "media_type",
+	 media_type,
+	 LIBSMRAW_MEDIA_TYPE_REMOVABLE );
+
+	SMRAW_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libsmraw_handle_set_media_type(
+	          handle,
+	          0xff,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	SMRAW_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Test media_flags set and get for 0, PHYSICAL and unsupported
+	 */
+	result = libsmraw_handle_set_media_flags(
+	          handle,
+	          LIBSMRAW_MEDIA_FLAG_PHYSICAL,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	SMRAW_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libsmraw_handle_get_media_flags(
+	          handle,
+	          &media_flags,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	SMRAW_TEST_ASSERT_EQUAL_UINT8(
+	 "media_flags",
+	 media_flags,
+	 LIBSMRAW_MEDIA_FLAG_PHYSICAL );
+
+	SMRAW_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libsmraw_handle_set_media_flags(
+	          handle,
+	          0,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	SMRAW_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libsmraw_handle_get_media_flags(
+	          handle,
+	          &media_flags,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	SMRAW_TEST_ASSERT_EQUAL_UINT8(
+	 "media_flags",
+	 media_flags,
+	 0 );
+
+	SMRAW_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libsmraw_handle_set_media_flags(
+	          handle,
+	          0xff,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	SMRAW_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Test UTF-8 information value set, update, and get
+	 */
+	result = libsmraw_handle_set_utf8_information_value(
+	          handle,
+	          NULL,
+	          4,
+	          (uint8_t *) "val1",
+	          4,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	SMRAW_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libsmraw_handle_set_utf8_information_value(
+	          handle,
+	          (uint8_t *) "desc",
+	          4,
+	          (uint8_t *) "val1",
+	          4,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	SMRAW_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libsmraw_handle_set_utf8_information_value(
+	          handle,
+	          (uint8_t *) "desc",
+	          4,
+	          (uint8_t *) "val2",
+	          4,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	SMRAW_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Test UTF-16 information value set and update
+	 */
+	result = libsmraw_handle_set_utf16_information_value(
+	          handle,
+	          NULL,
+	          4,
+	          utf16_input,
+	          3,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	SMRAW_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libsmraw_handle_set_utf16_information_value(
+	          handle,
+	          (uint8_t *) "case",
+	          4,
+	          utf16_input,
+	          3,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	SMRAW_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libsmraw_handle_set_utf16_information_value(
+	          handle,
+	          (uint8_t *) "case",
+	          4,
+	          utf16_input2,
+	          3,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	SMRAW_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Test retrieving information values and identifiers
+	 */
+	result = libsmraw_handle_get_number_of_information_values(
+	          handle,
+	          &number_of_values,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "number_of_values",
+	 number_of_values,
+	 2 );
+
+	SMRAW_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libsmraw_handle_get_information_value_identifier_size(
+	          handle,
+	          0,
+	          &identifier_size,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	SMRAW_TEST_ASSERT_EQUAL_SIZE(
+	 "identifier_size",
+	 identifier_size,
+	 (size_t) 5 );
+
+	SMRAW_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libsmraw_handle_get_information_value_identifier(
+	          handle,
+	          0,
+	          identifier,
+	          sizeof( identifier ),
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	SMRAW_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libsmraw_handle_get_utf8_information_value_size(
+	          handle,
+	          (uint8_t *) "desc",
+	          4,
+	          &utf8_string_size,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	SMRAW_TEST_ASSERT_EQUAL_SIZE(
+	 "utf8_string_size",
+	 utf8_string_size,
+	 (size_t) 5 );
+
+	SMRAW_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libsmraw_handle_get_utf8_information_value(
+	          handle,
+	          (uint8_t *) "desc",
+	          4,
+	          utf8_string,
+	          sizeof( utf8_string ),
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	SMRAW_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libsmraw_handle_get_utf16_information_value_size(
+	          handle,
+	          (uint8_t *) "case",
+	          4,
+	          &utf16_string_size,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	SMRAW_TEST_ASSERT_EQUAL_SIZE(
+	 "utf16_string_size",
+	 utf16_string_size,
+	 (size_t) 4 );
+
+	SMRAW_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libsmraw_handle_get_utf16_information_value(
+	          handle,
+	          (uint8_t *) "case",
+	          4,
+	          utf16_string,
+	          64,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	SMRAW_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Test UTF-8 integrity hash value set, update, and get
+	 */
+	result = libsmraw_handle_set_utf8_integrity_hash_value(
+	          handle,
+	          NULL,
+	          3,
+	          (uint8_t *) "hash1",
+	          5,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	SMRAW_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libsmraw_handle_set_utf8_integrity_hash_value(
+	          handle,
+	          (uint8_t *) "md5",
+	          3,
+	          (uint8_t *) "hash1",
+	          5,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	SMRAW_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libsmraw_handle_set_utf8_integrity_hash_value(
+	          handle,
+	          (uint8_t *) "md5",
+	          3,
+	          (uint8_t *) "hash2",
+	          5,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	SMRAW_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Test UTF-16 integrity hash value set and update
+	 */
+	result = libsmraw_handle_set_utf16_integrity_hash_value(
+	          handle,
+	          NULL,
+	          4,
+	          utf16_input,
+	          3,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	SMRAW_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libsmraw_handle_set_utf16_integrity_hash_value(
+	          handle,
+	          (uint8_t *) "sha1",
+	          4,
+	          utf16_input,
+	          3,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	SMRAW_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libsmraw_handle_set_utf16_integrity_hash_value(
+	          handle,
+	          (uint8_t *) "sha1",
+	          4,
+	          utf16_input2,
+	          3,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	SMRAW_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Test retrieving integrity hash values and identifiers
+	 */
+	result = libsmraw_handle_get_number_of_integrity_hash_values(
+	          handle,
+	          &number_of_values,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "number_of_values",
+	 number_of_values,
+	 2 );
+
+	SMRAW_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libsmraw_handle_get_integrity_hash_value_identifier_size(
+	          handle,
+	          0,
+	          &identifier_size,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	SMRAW_TEST_ASSERT_EQUAL_SIZE(
+	 "identifier_size",
+	 identifier_size,
+	 (size_t) 4 );
+
+	SMRAW_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libsmraw_handle_get_integrity_hash_value_identifier(
+	          handle,
+	          0,
+	          identifier,
+	          sizeof( identifier ),
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	SMRAW_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libsmraw_handle_get_utf8_integrity_hash_value_size(
+	          handle,
+	          (uint8_t *) "md5",
+	          3,
+	          &utf8_string_size,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	SMRAW_TEST_ASSERT_EQUAL_SIZE(
+	 "utf8_string_size",
+	 utf8_string_size,
+	 (size_t) 6 );
+
+	SMRAW_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libsmraw_handle_get_utf8_integrity_hash_value(
+	          handle,
+	          (uint8_t *) "md5",
+	          3,
+	          utf8_string,
+	          sizeof( utf8_string ),
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	SMRAW_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libsmraw_handle_get_utf16_integrity_hash_value_size(
+	          handle,
+	          (uint8_t *) "sha1",
+	          4,
+	          &utf16_string_size,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	SMRAW_TEST_ASSERT_EQUAL_SIZE(
+	 "utf16_string_size",
+	 utf16_string_size,
+	 (size_t) 4 );
+
+	SMRAW_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libsmraw_handle_get_utf16_integrity_hash_value(
+	          handle,
+	          (uint8_t *) "sha1",
+	          4,
+	          utf16_string,
+	          64,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	SMRAW_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Test error cases on identifier/value retrieval (small buffer, NULL identifier)
+	 */
+	result = libsmraw_handle_get_information_value_identifier(
+	          handle,
+	          0,
+	          identifier,
+	          1,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	SMRAW_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libsmraw_handle_get_integrity_hash_value_identifier(
+	          handle,
+	          0,
+	          identifier,
+	          1,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	SMRAW_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libsmraw_handle_get_utf8_information_value_size(
+	          handle,
+	          NULL,
+	          4,
+	          &utf8_string_size,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	SMRAW_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libsmraw_handle_get_utf8_information_value(
+	          handle,
+	          NULL,
+	          4,
+	          utf8_string,
+	          sizeof( utf8_string ),
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	SMRAW_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libsmraw_handle_get_utf16_information_value_size(
+	          handle,
+	          NULL,
+	          4,
+	          &utf16_string_size,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	SMRAW_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libsmraw_handle_get_utf16_information_value(
+	          handle,
+	          NULL,
+	          4,
+	          utf16_string,
+	          64,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	SMRAW_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libsmraw_handle_get_utf8_integrity_hash_value_size(
+	          handle,
+	          NULL,
+	          3,
+	          &utf8_string_size,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	SMRAW_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libsmraw_handle_get_utf8_integrity_hash_value(
+	          handle,
+	          NULL,
+	          3,
+	          utf8_string,
+	          sizeof( utf8_string ),
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	SMRAW_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libsmraw_handle_get_utf16_integrity_hash_value_size(
+	          handle,
+	          NULL,
+	          4,
+	          &utf16_string_size,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	SMRAW_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libsmraw_handle_get_utf16_integrity_hash_value(
+	          handle,
+	          NULL,
+	          4,
+	          utf16_string,
+	          64,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	SMRAW_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Write data so write_values_initialized is set and close writes the information file
+	 */
+	write_count = libsmraw_handle_write_buffer(
+	               handle,
+	               buffer,
+	               sizeof( buffer ),
+	               &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_SSIZE(
+	 "write_count",
+	 write_count,
+	 (ssize_t) sizeof( buffer ) );
+
+	SMRAW_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Test setting media values after write_values_initialized fails
+	 */
+	result = libsmraw_handle_set_bytes_per_sector(
+	          handle,
+	          512,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	SMRAW_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libsmraw_handle_set_media_type(
+	          handle,
+	          LIBSMRAW_MEDIA_TYPE_FIXED,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	SMRAW_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libsmraw_handle_set_media_flags(
+	          handle,
+	          0,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	SMRAW_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Clean up
+	 */
+	result = libsmraw_handle_close(
+	          handle,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	SMRAW_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libsmraw_handle_free(
+	          &handle,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	SMRAW_TEST_ASSERT_IS_NULL(
+	 "handle",
+	 handle );
+
+	SMRAW_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	if( handle != NULL )
+	{
+		libsmraw_handle_close(
+		 handle,
+		 NULL );
+		libsmraw_handle_free(
+		 &handle,
+		 NULL );
+	}
+	return( 0 );
+}
+
 /* The main program
  */
 #if defined( HAVE_WIDE_SYSTEM_CHARACTER )
@@ -3397,13 +7948,13 @@ int main(
 		 result,
 		 1 );
 
-	        SMRAW_TEST_ASSERT_IS_NOT_NULL(
-	         "file_io_pool",
-	         file_io_pool );
+		SMRAW_TEST_ASSERT_IS_NOT_NULL(
+		 "file_io_pool",
+		 file_io_pool );
 
-	        SMRAW_TEST_ASSERT_IS_NULL(
-	         "error",
-	         error );
+		SMRAW_TEST_ASSERT_IS_NULL(
+		 "error",
+		 error );
 
 		for( filename_index = 0;
 		     filename_index < number_of_filenames;
@@ -3418,13 +7969,13 @@ int main(
 			 result,
 			 1 );
 
-		        SMRAW_TEST_ASSERT_IS_NOT_NULL(
-		         "file_io_handle",
-		         file_io_handle );
+			SMRAW_TEST_ASSERT_IS_NOT_NULL(
+			 "file_io_handle",
+			 file_io_handle );
 
-		        SMRAW_TEST_ASSERT_IS_NULL(
-		         "error",
-		         error );
+			SMRAW_TEST_ASSERT_IS_NULL(
+			 "error",
+			 error );
 
 			string_length = system_string_length(
 			                 filenames[ filename_index ] );
@@ -3463,9 +8014,9 @@ int main(
 			 result,
 			 1 );
 
-		        SMRAW_TEST_ASSERT_IS_NULL(
-		         "error",
-		         error );
+			SMRAW_TEST_ASSERT_IS_NULL(
+			 "error",
+			 error );
 
 			file_io_handle = NULL;
 		}
@@ -3524,7 +8075,9 @@ int main(
 
 #if defined( __GNUC__ ) && !defined( LIBSMRAW_DLL_IMPORT )
 
-		/* TODO: add tests for libsmraw_handle_read_information_file */
+		SMRAW_TEST_RUN(
+		 "libsmraw_handle_read_information_file",
+		 smraw_test_handle_read_information_file );
 
 #endif /* defined( __GNUC__ ) && !defined( LIBSMRAW_DLL_IMPORT ) */
 
@@ -3538,9 +8091,15 @@ int main(
 		 smraw_test_handle_read_buffer_at_offset,
 		 handle );
 
-		/* TODO: add tests for libsmraw_handle_write_buffer */
+		SMRAW_TEST_RUN_WITH_ARGS(
+		 "libsmraw_handle_write_buffer",
+		 smraw_test_handle_write_buffer,
+		 handle );
 
-		/* TODO: add tests for libsmraw_handle_write_buffer_at_offset */
+		SMRAW_TEST_RUN_WITH_ARGS(
+		 "libsmraw_handle_write_buffer_at_offset",
+		 smraw_test_handle_write_buffer_at_offset,
+		 handle );
 
 		SMRAW_TEST_RUN_WITH_ARGS(
 		 "libsmraw_handle_seek_offset",
@@ -3552,47 +8111,64 @@ int main(
 		 smraw_test_handle_get_offset,
 		 handle );
 
-		/* TODO: add tests for libsmraw_handle_set_maximum_number_of_open_handles */
+		SMRAW_TEST_RUN_WITH_ARGS(
+		 "libsmraw_handle_set_maximum_number_of_open_handles",
+		 smraw_test_handle_set_maximum_number_of_open_handles,
+		 handle );
 
-#if defined( TODO )
+		SMRAW_TEST_RUN_WITH_ARGS(
+		 "libsmraw_handle_set_segment_filename",
+		 smraw_test_handle_set_segment_filename,
+		 handle );
+
+		SMRAW_TEST_RUN_WITH_ARGS(
+		 "libsmraw_handle_get_segment_filename",
+		 smraw_test_handle_get_segment_filename,
+		 handle );
 
 		SMRAW_TEST_RUN_WITH_ARGS(
 		 "libsmraw_handle_get_segment_filename_size",
 		 smraw_test_handle_get_segment_filename_size,
 		 handle );
 
-		/* TODO: add tests for libsmraw_handle_get_segment_filename */
-
-		/* TODO: add tests for libsmraw_handle_set_segment_filename */
-
 #if defined( HAVE_WIDE_CHARACTER_TYPE )
+
+		SMRAW_TEST_RUN_WITH_ARGS(
+		 "libsmraw_handle_set_segment_filename_wide",
+		 smraw_test_handle_set_segment_filename_wide,
+		 handle );
+
+		SMRAW_TEST_RUN_WITH_ARGS(
+		 "libsmraw_handle_get_segment_filename_wide",
+		 smraw_test_handle_get_segment_filename_wide,
+		 handle );
 
 		SMRAW_TEST_RUN_WITH_ARGS(
 		 "libsmraw_handle_get_segment_filename_size_wide",
 		 smraw_test_handle_get_segment_filename_size_wide,
 		 handle );
 
-		/* TODO: add tests for libsmraw_handle_get_segment_filename_wide */
-
-		/* TODO: add tests for libsmraw_handle_set_segment_filename_wide */
-
 #endif /* defined( HAVE_WIDE_CHARACTER_TYPE ) */
-
-#endif /* defined( TODO ) */
 
 		SMRAW_TEST_RUN_WITH_ARGS(
 		 "libsmraw_handle_get_maximum_segment_size",
 		 smraw_test_handle_get_maximum_segment_size,
 		 handle );
 
-		/* TODO: add tests for libsmraw_handle_set_maximum_segment_size */
+		SMRAW_TEST_RUN_WITH_ARGS(
+		 "libsmraw_handle_set_maximum_segment_size",
+		 smraw_test_handle_set_maximum_segment_size,
+		 handle );
 
 		SMRAW_TEST_RUN_WITH_ARGS(
 		 "libsmraw_handle_get_filename_size",
 		 smraw_test_handle_get_filename_size,
 		 handle );
 
-		/* TODO: add tests for libsmraw_handle_get_filename */
+		SMRAW_TEST_RUN_WITH_ARGS(
+		 "libsmraw_handle_get_filename",
+		 smraw_test_handle_get_filename,
+		 handle );
 
 #if defined( HAVE_WIDE_CHARACTER_TYPE )
 
@@ -3601,88 +8177,151 @@ int main(
 		 smraw_test_handle_get_filename_size_wide,
 		 handle );
 
-		/* TODO: add tests for libsmraw_handle_get_filename_wide */
+		SMRAW_TEST_RUN_WITH_ARGS(
+		 "libsmraw_handle_get_filename_wide",
+		 smraw_test_handle_get_filename_wide,
+		 handle );
 
 #endif /* defined( HAVE_WIDE_CHARACTER_TYPE ) */
-
-#if defined( TODO )
 
 		SMRAW_TEST_RUN_WITH_ARGS(
 		 "libsmraw_handle_get_file_io_handle",
 		 smraw_test_handle_get_file_io_handle,
 		 handle );
 
-#endif /* defined( TODO ) */
-
 		SMRAW_TEST_RUN_WITH_ARGS(
 		 "libsmraw_handle_get_media_size",
 		 smraw_test_handle_get_media_size,
 		 handle );
 
-		/* TODO: add tests for libsmraw_handle_set_media_size */
+		SMRAW_TEST_RUN_WITH_ARGS(
+		 "libsmraw_handle_set_media_size",
+		 smraw_test_handle_set_media_size,
+		 handle );
+
+		SMRAW_TEST_RUN(
+		 "libsmraw_handle_metadata_values",
+		 smraw_test_handle_metadata_values );
 
 		SMRAW_TEST_RUN_WITH_ARGS(
 		 "libsmraw_handle_get_bytes_per_sector",
 		 smraw_test_handle_get_bytes_per_sector,
 		 handle );
 
-		/* TODO: add tests for libsmraw_handle_set_bytes_per_sector */
+		SMRAW_TEST_RUN_WITH_ARGS(
+		 "libsmraw_handle_set_bytes_per_sector",
+		 smraw_test_handle_set_bytes_per_sector,
+		 handle );
 
 		SMRAW_TEST_RUN_WITH_ARGS(
 		 "libsmraw_handle_get_media_type",
 		 smraw_test_handle_get_media_type,
 		 handle );
 
-		/* TODO: add tests for libsmraw_handle_set_media_type */
+		SMRAW_TEST_RUN_WITH_ARGS(
+		 "libsmraw_handle_set_media_type",
+		 smraw_test_handle_set_media_type,
+		 handle );
 
 		SMRAW_TEST_RUN_WITH_ARGS(
 		 "libsmraw_handle_get_media_flags",
 		 smraw_test_handle_get_media_flags,
 		 handle );
 
-		/* TODO: add tests for libsmraw_handle_set_media_flags */
+		SMRAW_TEST_RUN_WITH_ARGS(
+		 "libsmraw_handle_set_media_flags",
+		 smraw_test_handle_set_media_flags,
+		 handle );
 
 		SMRAW_TEST_RUN_WITH_ARGS(
 		 "libsmraw_handle_get_number_of_information_values",
 		 smraw_test_handle_get_number_of_information_values,
 		 handle );
 
-		/* TODO: add tests for libsmraw_handle_get_information_value_identifier_size */
+		SMRAW_TEST_RUN_WITH_ARGS(
+		 "libsmraw_handle_get_information_value_identifier_size",
+		 smraw_test_handle_get_information_value_identifier_size,
+		 handle );
 
-		/* TODO: add tests for libsmraw_handle_get_information_value_identifier */
+		SMRAW_TEST_RUN_WITH_ARGS(
+		 "libsmraw_handle_get_information_value_identifier",
+		 smraw_test_handle_get_information_value_identifier,
+		 handle );
 
-		/* TODO: add tests for libsmraw_handle_get_utf8_information_value_size */
+		SMRAW_TEST_RUN_WITH_ARGS(
+		 "libsmraw_handle_get_utf8_information_value_size",
+		 smraw_test_handle_get_utf8_information_value_size,
+		 handle );
 
-		/* TODO: add tests for libsmraw_handle_get_utf8_information_value */
+		SMRAW_TEST_RUN_WITH_ARGS(
+		 "libsmraw_handle_get_utf8_information_value",
+		 smraw_test_handle_get_utf8_information_value,
+		 handle );
 
-		/* TODO: add tests for libsmraw_handle_set_utf8_information_value */
+		SMRAW_TEST_RUN_WITH_ARGS(
+		 "libsmraw_handle_set_utf8_information_value",
+		 smraw_test_handle_set_utf8_information_value,
+		 handle );
 
-		/* TODO: add tests for libsmraw_handle_get_utf16_information_value_size */
+		SMRAW_TEST_RUN_WITH_ARGS(
+		 "libsmraw_handle_get_utf16_information_value_size",
+		 smraw_test_handle_get_utf16_information_value_size,
+		 handle );
 
-		/* TODO: add tests for libsmraw_handle_get_utf16_information_value */
+		SMRAW_TEST_RUN_WITH_ARGS(
+		 "libsmraw_handle_get_utf16_information_value",
+		 smraw_test_handle_get_utf16_information_value,
+		 handle );
 
-		/* TODO: add tests for libsmraw_handle_set_utf16_information_value */
+		SMRAW_TEST_RUN_WITH_ARGS(
+		 "libsmraw_handle_set_utf16_information_value",
+		 smraw_test_handle_set_utf16_information_value,
+		 handle );
 
 		SMRAW_TEST_RUN_WITH_ARGS(
 		 "libsmraw_handle_get_number_of_integrity_hash_values",
 		 smraw_test_handle_get_number_of_integrity_hash_values,
 		 handle );
 
-		/* TODO: add tests for libsmraw_handle_get_integrity_hash_value_identifier_size */
+		SMRAW_TEST_RUN_WITH_ARGS(
+		 "libsmraw_handle_get_integrity_hash_value_identifier_size",
+		 smraw_test_handle_get_integrity_hash_value_identifier_size,
+		 handle );
 
-		/* TODO: add tests for libsmraw_handle_get_integrity_hash_value_identifier */
+		SMRAW_TEST_RUN_WITH_ARGS(
+		 "libsmraw_handle_get_integrity_hash_value_identifier",
+		 smraw_test_handle_get_integrity_hash_value_identifier,
+		 handle );
 
-		/* TODO: add tests for libsmraw_handle_get_utf8_integrity_hash_value_size */
+		SMRAW_TEST_RUN_WITH_ARGS(
+		 "libsmraw_handle_get_utf8_integrity_hash_value_size",
+		 smraw_test_handle_get_utf8_integrity_hash_value_size,
+		 handle );
 
-		/* TODO: add tests for libsmraw_handle_get_utf8_integrity_hash_value */
+		SMRAW_TEST_RUN_WITH_ARGS(
+		 "libsmraw_handle_get_utf8_integrity_hash_value",
+		 smraw_test_handle_get_utf8_integrity_hash_value,
+		 handle );
 
-		/* TODO: add tests for libsmraw_handle_set_utf8_integrity_hash_value */
+		SMRAW_TEST_RUN_WITH_ARGS(
+		 "libsmraw_handle_set_utf8_integrity_hash_value",
+		 smraw_test_handle_set_utf8_integrity_hash_value,
+		 handle );
 
-		/* TODO: add tests for libsmraw_handle_get_utf16_integrity_hash_value_size */
+		SMRAW_TEST_RUN_WITH_ARGS(
+		 "libsmraw_handle_get_utf16_integrity_hash_value_size",
+		 smraw_test_handle_get_utf16_integrity_hash_value_size,
+		 handle );
 
-		/* TODO: add tests for libsmraw_handle_get_utf16_integrity_hash_value */
+		SMRAW_TEST_RUN_WITH_ARGS(
+		 "libsmraw_handle_get_utf16_integrity_hash_value",
+		 smraw_test_handle_get_utf16_integrity_hash_value,
+		 handle );
 
-		/* TODO: add tests for libsmraw_handle_set_utf16_integrity_hash_value */
+		SMRAW_TEST_RUN_WITH_ARGS(
+		 "libsmraw_handle_set_utf16_integrity_hash_value",
+		 smraw_test_handle_set_utf16_integrity_hash_value,
+		 handle );
 
 		/* Clean up
 		 */
@@ -3713,12 +8352,12 @@ int main(
 		 1 );
 
 		SMRAW_TEST_ASSERT_IS_NULL(
-	         "file_io_pool",
-	         file_io_pool );
+		 "file_io_pool",
+		 file_io_pool );
 
-	        SMRAW_TEST_ASSERT_IS_NULL(
-	         "error",
-	         error );
+		SMRAW_TEST_ASSERT_IS_NULL(
+		 "error",
+		 error );
 
 #if defined( HAVE_WIDE_SYSTEM_CHARACTER )
 		result = libsmraw_glob_wide_free(

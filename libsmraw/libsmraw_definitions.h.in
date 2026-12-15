@@ -19,8 +19,8 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-#if !defined( _LIBSMRAW_DEFINITIONS_H )
-#define _LIBSMRAW_DEFINITIONS_H
+#if !defined( _LIBSMRAW_INTERNAL_DEFINITIONS_H )
+#define _LIBSMRAW_INTERNAL_DEFINITIONS_H
 
 #include <common.h>
 #include <byte_stream.h>
@@ -116,5 +116,5 @@ enum LIBSMRAW_SEGMENT_FILE_NAMING_SCHEMAS
 	LIBSMRAW_SEGMENT_FILE_NAMING_SCHEMA_X_OF_N	= (uint8_t) 'x'
 };
 
-#endif /* #if !defined( _LIBSMRAW_DEFINITIONS_H ) */
+#endif /* !defined( _LIBSMRAW_INTERNAL_DEFINITIONS_H ) */
 

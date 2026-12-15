@@ -60,7 +60,8 @@ PyMethodDef pysmraw_handle_object_methods[] = {
 	  "\n"
 	  "Signals the handle to abort the current activity." },
 
-	/* Functions to access the media data */
+	/* Functions to access the media data
+	 */
 
 	{ "open",
 	  (PyCFunction) pysmraw_handle_open,
@@ -126,7 +127,8 @@ PyMethodDef pysmraw_handle_object_methods[] = {
 	  "\n"
 	  "Retrieves the current offset within the media data." },
 
-	/* Some Pythonesque aliases */
+	/* Some Pythonesque aliases
+	 */
 
 	{ "read",
 	  (PyCFunction) pysmraw_handle_read_buffer,
@@ -156,7 +158,8 @@ PyMethodDef pysmraw_handle_object_methods[] = {
 	  "\n"
 	  "Retrieves the current offset within the media data." },
 
-	/* Functions to access the metadata */
+	/* Functions to access the metadata
+	 */
 
 	{ "get_media_size",
 	  (PyCFunction) pysmraw_handle_get_media_size,
@@ -481,11 +484,11 @@ PyObject *pysmraw_handle_open(
 	}
 	if( PyArg_ParseTupleAndKeywords(
 	     arguments,
-	      keywords,
-	      "O|s",
-	      keyword_list,
-	      &sequence_object,
-	      &mode ) == 0 )
+	     keywords,
+	     "O|s",
+	     keyword_list,
+	     &sequence_object,
+	     &mode ) == 0 )
 	{
 		return( NULL );
 	}
@@ -613,8 +616,8 @@ PyObject *pysmraw_handle_open(
 		PyErr_Clear();
 
 		result = PyObject_IsInstance(
-			  string_object,
-			  (PyObject *) &PyUnicode_Type );
+		          string_object,
+		          (PyObject *) &PyUnicode_Type );
 
 		if( result == -1 )
 		{
@@ -638,12 +641,12 @@ PyObject *pysmraw_handle_open(
 
 #if PY_MAJOR_VERSION >= 3
 			result = PyObject_IsInstance(
-				  string_object,
-				  (PyObject *) &PyBytes_Type );
+			          string_object,
+			          (PyObject *) &PyBytes_Type );
 #else
 			result = PyObject_IsInstance(
-				  string_object,
-				  (PyObject *) &PyString_Type );
+			          string_object,
+			          (PyObject *) &PyString_Type );
 #endif /* PY_MAJOR_VERSION >= 3 */
 
 			if( result == -1 )
@@ -695,16 +698,16 @@ PyObject *pysmraw_handle_open(
 			}
 #if PY_MAJOR_VERSION >= 3
 			filename_narrow = PyBytes_AsString(
-					   utf8_string_object );
+			                   utf8_string_object );
 
 			filename_length = PyBytes_Size(
-					   utf8_string_object );
+			                   utf8_string_object );
 #else
 			filename_narrow = PyString_AsString(
-					   utf8_string_object );
+			                   utf8_string_object );
 
 			filename_length = PyString_Size(
-					   utf8_string_object );
+			                   utf8_string_object );
 #endif /* PY_MAJOR_VERSION >= 3 */
 #endif /* defined( HAVE_WIDE_SYSTEM_CHARACTER ) */
 		}
@@ -726,10 +729,10 @@ PyObject *pysmraw_handle_open(
 #endif /* PY_MAJOR_VERSION >= 3 */
 
 			codepage_string_object = PyUnicode_Decode(
-						  filename_narrow,
-						  filename_length,
-						  PyUnicode_GetDefaultEncoding(),
-						  NULL );
+			                          filename_narrow,
+			                          filename_length,
+			                          PyUnicode_GetDefaultEncoding(),
+			                          NULL );
 
 			if( codepage_string_object == NULL )
 			{
@@ -846,7 +849,8 @@ PyObject *pysmraw_handle_open(
 
 			utf8_string_object = NULL;
 		}
-#endif
+#endif /* defined( HAVE_WIDE_SYSTEM_CHARACTER ) */
+
 		/* The string object was reference by PySequence_GetItem
 		 */
 		Py_DecRef(
@@ -929,7 +933,9 @@ on_error:
 	}
 	if( filenames != NULL )
 	{
-		for( ; filename_index > 0; filename_index-- )
+		for( ;
+		     filename_index > 0;
+		     filename_index-- )
 		{
 			PyMem_Free(
 			 filenames[ filename_index - 1 ] );
@@ -1779,7 +1785,7 @@ PyObject *pysmraw_handle_seek_offset(
 
 	Py_END_ALLOW_THREADS
 
- 	if( offset == -1 )
+	if( offset == -1 )
 	{
 		pysmraw_error_raise(
 		 error,

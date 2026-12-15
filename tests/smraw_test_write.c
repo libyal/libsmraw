@@ -444,7 +444,7 @@ int main( int argc, char * const argv[] )
 	if( option_maximum_segment_size != NULL )
 	{
 		string_length = system_string_length(
-				 option_maximum_segment_size );
+		                 option_maximum_segment_size );
 
 		if( smraw_test_system_string_decimal_copy_to_64_bit(
 		     option_maximum_segment_size,
@@ -462,7 +462,7 @@ int main( int argc, char * const argv[] )
 	if( option_media_size != NULL )
 	{
 		string_length = system_string_length(
-				 option_media_size );
+		                 option_media_size );
 
 		if( smraw_test_system_string_decimal_copy_to_64_bit(
 		     option_media_size,

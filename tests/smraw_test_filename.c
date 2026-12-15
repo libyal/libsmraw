@@ -47,10 +47,16 @@
 int smraw_test_filename_create(
      void )
 {
-	libcerror_error_t *error     = NULL;
-	system_character_t *filename = NULL;
-	size_t filename_size         = 0;
-	int result                   = 0;
+	libcerror_error_t *error        = NULL;
+	system_character_t *filename    = NULL;
+	size_t filename_size            = 0;
+	int result                      = 0;
+
+#if defined( HAVE_SMRAW_TEST_MEMORY )
+	int number_of_malloc_fail_tests = 1;
+	int number_of_memcpy_fail_tests = 2;
+	int test_number                 = 0;
+#endif
 
 	/* Test regular cases
 	 */
@@ -96,6 +102,48 @@ int smraw_test_filename_create(
 
 	filename = NULL;
 
+	result = libsmraw_filename_create(
+	          &filename,
+	          &filename_size,
+	          _SYSTEM_STRING( "test" ),
+	          5,
+	          1,
+	          0,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	SMRAW_TEST_ASSERT_IS_NOT_NULL(
+	 "filename",
+	 filename );
+
+	SMRAW_TEST_ASSERT_EQUAL_SIZE(
+	 "filename_size",
+	 filename_size,
+	 (size_t) 9 );
+
+	SMRAW_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = system_string_compare(
+	          _SYSTEM_STRING( "test.raw" ),
+	          filename,
+	          8 );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	memory_free(
+	 filename );
+
+	filename = NULL;
+
 	/* Test error cases
 	 */
 	result = libsmraw_filename_create(
@@ -106,6 +154,31 @@ int smraw_test_filename_create(
 	          10,
 	          3,
 	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	SMRAW_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	filename = (system_character_t *) 0x12345678UL;
+
+	result = libsmraw_filename_create(
+	          &filename,
+	          &filename_size,
+	          _SYSTEM_STRING( "test" ),
+	          5,
+	          10,
+	          3,
+	          &error );
+
+	filename = NULL;
 
 	SMRAW_TEST_ASSERT_EQUAL_INT(
 	 "result",
@@ -224,6 +297,148 @@ int smraw_test_filename_create(
 	libcerror_error_free(
 	 &error );
 
+	result = libsmraw_filename_create(
+	          &filename,
+	          &filename_size,
+	          _SYSTEM_STRING( "test" ),
+	          5,
+	          1000,
+	          3,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	SMRAW_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libsmraw_filename_create(
+	          &filename,
+	          &filename_size,
+	          _SYSTEM_STRING( "test" ),
+	          5,
+	          10,
+	          11,
+	          &error );
+
+	SMRAW_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	SMRAW_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+#if defined( HAVE_SMRAW_TEST_MEMORY )
+
+	for( test_number = 0;
+	     test_number < number_of_malloc_fail_tests;
+	     test_number++ )
+	{
+		/* Test libsmraw_filename_create with malloc failing
+		 */
+		smraw_test_malloc_attempts_before_fail = test_number;
+
+		result = libsmraw_filename_create(
+		          &filename,
+		          &filename_size,
+		          _SYSTEM_STRING( "test" ),
+		          5,
+		          10,
+		          3,
+		          &error );
+
+		if( smraw_test_malloc_attempts_before_fail != -1 )
+		{
+			smraw_test_malloc_attempts_before_fail = -1;
+
+			if( filename != NULL )
+			{
+				memory_free(
+				 filename );
+
+				filename = NULL;
+			}
+		}
+		else
+		{
+			SMRAW_TEST_ASSERT_EQUAL_INT(
+			 "result",
+			 result,
+			 -1 );
+
+			SMRAW_TEST_ASSERT_IS_NULL(
+			 "filename",
+			 filename );
+
+			SMRAW_TEST_ASSERT_IS_NOT_NULL(
+			 "error",
+			 error );
+
+			libcerror_error_free(
+			 &error );
+		}
+	}
+	for( test_number = 0;
+	     test_number < number_of_memcpy_fail_tests;
+	     test_number++ )
+	{
+		/* Test libsmraw_filename_create with memcpy failing
+		 */
+		smraw_test_memcpy_attempts_before_fail = test_number;
+
+		result = libsmraw_filename_create(
+		          &filename,
+		          &filename_size,
+		          _SYSTEM_STRING( "test" ),
+		          5,
+		          10,
+		          3,
+		          &error );
+
+		if( smraw_test_memcpy_attempts_before_fail != -1 )
+		{
+			smraw_test_memcpy_attempts_before_fail = -1;
+
+			if( filename != NULL )
+			{
+				memory_free(
+				 filename );
+
+				filename = NULL;
+			}
+		}
+		else
+		{
+			SMRAW_TEST_ASSERT_EQUAL_INT(
+			 "result",
+			 result,
+			 -1 );
+
+			SMRAW_TEST_ASSERT_IS_NULL(
+			 "filename",
+			 filename );
+
+			SMRAW_TEST_ASSERT_IS_NOT_NULL(
+			 "error",
+			 error );
+
+			libcerror_error_free(
+			 &error );
+		}
+	}
+#endif /* defined( HAVE_SMRAW_TEST_MEMORY ) */
+
 	return( 1 );
 
 on_error:
@@ -272,6 +487,6 @@ int main(
 on_error:
 	return( EXIT_FAILURE );
 
-#endif /* defined( __GNUC__ ) && !defined( LIBSMRAW_DLL_IMPORT ) */
+#endif
 }
 

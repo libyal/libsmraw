@@ -136,7 +136,7 @@ int libsmraw_glob_wide_free(
      int number_of_filenames,
      libcerror_error_t **error );
 
-#endif
+#endif /* defined( HAVE_WIDE_CHARACTER_TYPE ) */
 
 #if defined( __cplusplus )
 }

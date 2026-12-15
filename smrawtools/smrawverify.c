@@ -68,7 +68,7 @@ void smrawverify_signal_handler(
       smrawtools_signal_t signal SMRAWTOOLS_ATTRIBUTE_UNUSED )
 {
 	libcerror_error_t *error = NULL;
-	static char *function   = "smrawverify_signal_handler";
+	static char *function    = "smrawverify_signal_handler";
 
 	SMRAWTOOLS_UNREFERENCED_PARAMETER( signal )
 
@@ -160,7 +160,7 @@ int main( int argc, char * const argv[] )
 	 1 );
 
 	if( libclocale_initialize(
-             "smrawtools",
+	     "smrawtools",
 	     &error ) != 1 )
 	{
 		fprintf(
@@ -303,9 +303,9 @@ int main( int argc, char * const argv[] )
 	if( option_process_buffer_size != NULL )
 	{
 		result = verification_handle_set_process_buffer_size(
-			  smrawverify_verification_handle,
-			  option_process_buffer_size,
-			  &error );
+		          smrawverify_verification_handle,
+		          option_process_buffer_size,
+		          &error );
 
 		if( result == -1 )
 		{
@@ -328,9 +328,9 @@ int main( int argc, char * const argv[] )
 	if( option_additional_digest_types != NULL )
 	{
 		result = verification_handle_set_additional_digest_types(
-			  smrawverify_verification_handle,
-			  option_additional_digest_types,
-			  &error );
+		          smrawverify_verification_handle,
+		          option_additional_digest_types,
+		          &error );
 
 		if( result == -1 )
 		{
@@ -379,7 +379,7 @@ int main( int argc, char * const argv[] )
 #else
 	argv_filenames      = &( argv[ optind ] );
 	number_of_filenames = argc - optind;
-#endif
+#endif /* !defined( HAVE_GLOB_H ) */
 
 	if( smrawtools_signal_attach(
 	     smrawverify_signal_handler,
@@ -446,10 +446,10 @@ int main( int argc, char * const argv[] )
 		}
 	}
 	result = verification_handle_verify_input(
-		  smrawverify_verification_handle,
-		  print_status_information,
-		  log_handle,
-		  &error );
+	          smrawverify_verification_handle,
+	          print_status_information,
+	          log_handle,
+	          &error );
 
 	if( result != 1 )
 	{

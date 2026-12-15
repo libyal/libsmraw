@@ -116,6 +116,7 @@ smraw_test_information_file_SOURCES = \
 	smraw_test_libbfio.h \
 	smraw_test_libcerror.h \
 	smraw_test_libclocale.h \
+	smraw_test_libfvalue.h \
 	smraw_test_libsmraw.h \
 	smraw_test_libuna.h \
 	smraw_test_macros.h \
@@ -128,6 +129,7 @@ smraw_test_information_file_LDADD = \
 	@LIBCFILE_LIBADD@ \
 	@LIBUNA_LIBADD@ \
 	@LIBCSPLIT_LIBADD@ \
+	@LIBFVALUE_LIBADD@ \
 	@LIBCNOTIFY_LIBADD@ \
 	@LIBCLOCALE_LIBADD@ \
 	@LIBCDATA_LIBADD@ \
@@ -138,6 +140,7 @@ smraw_test_information_file_LDADD = \
 
 smraw_test_io_handle_SOURCES = \
 	smraw_test_io_handle.c \
+	smraw_test_libbfio.h \
 	smraw_test_libcerror.h \
 	smraw_test_libsmraw.h \
 	smraw_test_macros.h \
@@ -145,6 +148,8 @@ smraw_test_io_handle_SOURCES = \
 	smraw_test_unused.h
 
 smraw_test_io_handle_LDADD = \
+	@LIBBFIO_LIBADD@ \
+	@LIBCLOCALE_LIBADD@ \
 	../libsmraw/libsmraw.la \
 	@LIBCERROR_LIBADD@
 
@@ -160,6 +165,7 @@ smraw_test_notify_LDADD = \
 	@LIBCERROR_LIBADD@
 
 smraw_test_support_SOURCES = \
+	smraw_test_libbfio.h \
 	smraw_test_libcerror.h \
 	smraw_test_libsmraw.h \
 	smraw_test_macros.h \
@@ -168,8 +174,18 @@ smraw_test_support_SOURCES = \
 	smraw_test_unused.h
 
 smraw_test_support_LDADD = \
+	@LIBBFIO_LIBADD@ \
+	@LIBCPATH_LIBADD@ \
+	@LIBCFILE_LIBADD@ \
+	@LIBUNA_LIBADD@ \
+	@LIBCSPLIT_LIBADD@ \
+	@LIBCNOTIFY_LIBADD@ \
+	@LIBCLOCALE_LIBADD@ \
+	@LIBCDATA_LIBADD@ \
 	../libsmraw/libsmraw.la \
-	@LIBCERROR_LIBADD@
+	@LIBCTHREADS_LIBADD@ \
+	@LIBCERROR_LIBADD@ \
+	@PTHREAD_LIBADD@
 
 smraw_test_tools_output_SOURCES = \
 	../smrawtools/smrawtools_output.c ../smrawtools/smrawtools_output.h \

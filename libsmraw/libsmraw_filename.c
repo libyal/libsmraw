@@ -33,7 +33,6 @@
 #include "libsmraw_libbfio.h"
 #include "libsmraw_libcerror.h"
 #include "libsmraw_libcnotify.h"
-#include "libsmraw_handle.h"
 #include "libsmraw_types.h"
 
 /* Creates a (split) RAW filename

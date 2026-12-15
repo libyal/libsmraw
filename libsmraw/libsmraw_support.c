@@ -165,8 +165,8 @@ int libsmraw_glob_append_segment_file(
 		return( -1 );
 	}
 	reallocation = memory_reallocate(
-			*filenames,
-			sizeof( char * ) * ( *number_of_filenames + 1 ) );
+	                *filenames,
+	                sizeof( char * ) * ( *number_of_filenames + 1 ) );
 
 	if( reallocation == NULL )
 	{
@@ -347,8 +347,8 @@ int libsmraw_glob_exists_segment_file(
 		goto on_error;
 	}
 	result = libbfio_handle_exists(
-		  file_io_handle,
-		  error );
+	          file_io_handle,
+	          error );
 
 	if( result == -1 )
 	{
@@ -683,14 +683,14 @@ int libsmraw_glob(
 	/* Test if the full filename was provided
 	 */
 	result = libsmraw_glob_exists_segment_file(
-		  file_io_handle,
-		  filename,
-		  filename_length,
-		  NULL,
-		  0,
-		  &segment_filename,
-		  &segment_filename_size,
-		  error );
+	          file_io_handle,
+	          filename,
+	          filename_length,
+	          NULL,
+	          0,
+	          &segment_filename,
+	          &segment_filename_size,
+	          error );
 
 	if( result == -1 )
 	{
@@ -729,14 +729,14 @@ int libsmraw_glob(
 			                 suffix );
 
 			result = libsmraw_glob_exists_segment_file(
-				  file_io_handle,
-				  filename,
-				  filename_length,
-				  suffix,
-				  suffix_length,
-				  &segment_filename,
-				  &segment_filename_size,
-				  error );
+			          file_io_handle,
+			          filename,
+			          filename_length,
+			          suffix,
+			          suffix_length,
+			          &segment_filename,
+			          &segment_filename_size,
+			          error );
 
 			if( result == -1 )
 			{
@@ -759,6 +759,21 @@ int libsmraw_glob(
 		{
 			memory_free(
 			 segment_filename );
+
+			segment_filename = NULL;
+		}
+		if( libbfio_handle_free(
+		     &file_io_handle,
+		     error ) != 1 )
+		{
+			libcerror_error_set(
+			 error,
+			 LIBCERROR_ERROR_DOMAIN_RUNTIME,
+			 LIBCERROR_RUNTIME_ERROR_FINALIZE_FAILED,
+			 "%s: unable to free file IO handle.",
+			 function );
+
+			goto on_error;
 		}
 		return( 1 );
 	}
@@ -1122,14 +1137,14 @@ int libsmraw_glob(
 			segment_filename_size = 0;
 
 			result = libsmraw_glob_exists_segment_file(
-				  file_io_handle,
-				  segment_filename_copy,
-				  segment_filename_copy_length,
-				  NULL,
-				  0,
-				  &segment_filename,
-				  &segment_filename_size,
-				  error );
+			          file_io_handle,
+			          segment_filename_copy,
+			          segment_filename_copy_length,
+			          NULL,
+			          0,
+			          &segment_filename,
+			          &segment_filename_size,
+			          error );
 
 			if( result == -1 )
 			{
@@ -1329,8 +1344,8 @@ int libsmraw_glob_wide_append_segment_file(
 		return( -1 );
 	}
 	reallocation = memory_reallocate(
-			*filenames,
-			sizeof( wchar_t * ) * ( *number_of_filenames + 1 ) );
+	                *filenames,
+	                sizeof( wchar_t * ) * ( *number_of_filenames + 1 ) );
 
 	if( reallocation == NULL )
 	{
@@ -1511,8 +1526,8 @@ int libsmraw_glob_wide_exists_segment_file(
 		goto on_error;
 	}
 	result = libbfio_handle_exists(
-		  file_io_handle,
-		  error );
+	          file_io_handle,
+	          error );
 
 	if( result == -1 )
 	{
@@ -1836,14 +1851,14 @@ int libsmraw_glob_wide(
 	/* Test if the full filename was provided
 	 */
 	result = libsmraw_glob_wide_exists_segment_file(
-		  file_io_handle,
-		  filename,
-		  filename_length,
-		  NULL,
-		  0,
-		  &segment_filename,
-		  &segment_filename_size,
-		  error );
+	          file_io_handle,
+	          filename,
+	          filename_length,
+	          NULL,
+	          0,
+	          &segment_filename,
+	          &segment_filename_size,
+	          error );
 
 	if( result == -1 )
 	{
@@ -1882,14 +1897,14 @@ int libsmraw_glob_wide(
 			                 suffix );
 
 			result = libsmraw_glob_wide_exists_segment_file(
-				  file_io_handle,
-				  filename,
-				  filename_length,
-				  suffix,
-				  suffix_length,
-				  &segment_filename,
-				  &segment_filename_size,
-				  error );
+			          file_io_handle,
+			          filename,
+			          filename_length,
+			          suffix,
+			          suffix_length,
+			          &segment_filename,
+			          &segment_filename_size,
+			          error );
 
 			if( result == -1 )
 			{
@@ -1912,6 +1927,21 @@ int libsmraw_glob_wide(
 		{
 			memory_free(
 			 segment_filename );
+
+			segment_filename = NULL;
+		}
+		if( libbfio_handle_free(
+		     &file_io_handle,
+		     error ) != 1 )
+		{
+			libcerror_error_set(
+			 error,
+			 LIBCERROR_ERROR_DOMAIN_RUNTIME,
+			 LIBCERROR_RUNTIME_ERROR_FINALIZE_FAILED,
+			 "%s: unable to free file IO handle.",
+			 function );
+
+			goto on_error;
 		}
 		return( 1 );
 	}
@@ -2275,14 +2305,14 @@ int libsmraw_glob_wide(
 			segment_filename_size = 0;
 
 			result = libsmraw_glob_wide_exists_segment_file(
-				  file_io_handle,
-				  segment_filename_copy,
-				  segment_filename_copy_length,
-				  NULL,
-				  0,
-				  &segment_filename,
-				  &segment_filename_size,
-				  error );
+			          file_io_handle,
+			          segment_filename_copy,
+			          segment_filename_copy_length,
+			          NULL,
+			          0,
+			          &segment_filename,
+			          &segment_filename_size,
+			          error );
 
 			if( result == -1 )
 			{

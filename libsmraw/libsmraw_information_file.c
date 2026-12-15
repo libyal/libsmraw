@@ -90,7 +90,12 @@ int libsmraw_information_file_initialize(
 		 "%s: unable to clear information file.",
 		 function );
 
-		goto on_error;
+		memory_free(
+		 *information_file );
+
+		*information_file = NULL;
+
+		return( -1 );
 	}
 	return( 1 );
 
@@ -183,6 +188,14 @@ int libsmraw_information_file_set_name(
 		 function );
 
 		return( -1 );
+	}
+	if( information_file->name != NULL )
+	{
+		memory_free(
+		 information_file->name );
+
+		information_file->name      = NULL;
+		information_file->name_size = 0;
 	}
 	information_file->name = system_string_allocate(
 	                          name_length + 1 );
@@ -278,11 +291,11 @@ int libsmraw_information_file_open(
 	}
 	if( ( access_flags & LIBSMRAW_ACCESS_FLAG_WRITE ) != 0 )
 	{
-		mode = (system_character_t *) FILE_STREAM_OPEN_WRITE;
+		mode = _SYSTEM_STRING( FILE_STREAM_OPEN_WRITE );
 	}
 	else
 	{
-		mode = (system_character_t *) FILE_STREAM_OPEN_READ;
+		mode = _SYSTEM_STRING( FILE_STREAM_OPEN_READ );
 	}
 #if defined( HAVE_WIDE_SYSTEM_CHARACTER )
 	information_file->file_stream = file_stream_open_wide(
@@ -614,7 +627,7 @@ int libsmraw_information_file_read_section(
 				if( libfvalue_value_set_identifier(
 				     value,
 				     (uint8_t *) value_identifier,
-				     value_identifier_length,
+				     value_identifier_length + 1,
 				     LIBFVALUE_VALUE_IDENTIFIER_FLAG_MANAGED,
 				     error ) != 1 )
 				{
@@ -622,7 +635,7 @@ int libsmraw_information_file_read_section(
 					 error,
 					 LIBCERROR_ERROR_DOMAIN_RUNTIME,
 					 LIBCERROR_RUNTIME_ERROR_SET_FAILED,
-					 "%s: unable to set identifier in value: %d.",
+					 "%s: unable to set identifier in value: %s.",
 					 function,
 					 value_identifier );
 
@@ -632,8 +645,8 @@ int libsmraw_information_file_read_section(
 				     value,
 				     (uint8_t *) value_data,
 				     value_data_length + 1,
-				     LIBFVALUE_ENDIAN_NATIVE,
-				     LIBFVALUE_VALUE_FLAG_DATA_MANAGED,
+				     LIBFVALUE_CODEPAGE_UTF8,
+				     LIBFVALUE_VALUE_DATA_FLAG_MANAGED,
 				     error ) != 1 )
 				{
 					libcerror_error_set(
@@ -805,8 +818,8 @@ int libsmraw_information_file_write_section(
 	     value_iterator++ )
 	{
 		print_count = fprintf(
-			       information_file->file_stream,
-			       "\t" );
+		               information_file->file_stream,
+		               "\t" );
 
 		if( ( print_count < 0 )
 		 || ( (size_t) print_count > 1 ) )
@@ -856,8 +869,8 @@ int libsmraw_information_file_write_section(
 			result = -1;
 		}
 		print_count = fprintf(
-			       information_file->file_stream,
-			       "\n" );
+		               information_file->file_stream,
+		               "\n" );
 
 		if( ( print_count < 0 )
 		 || ( (size_t) print_count > 1 ) )

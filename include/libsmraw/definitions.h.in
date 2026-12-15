@@ -19,8 +19,8 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-#if !defined( _LIBSMRAW_DEFINIONS_H )
-#define _LIBSMRAW_DEFINIONS_H
+#if !defined( _LIBSMRAW_DEFINITIONS_H )
+#define _LIBSMRAW_DEFINITIONS_H
 
 #include <libsmraw/types.h>
 

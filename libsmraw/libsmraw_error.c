@@ -77,7 +77,7 @@ int libsmraw_error_sprint(
  */
 int libsmraw_error_backtrace_fprint(
      libsmraw_error_t *error,
-      FILE *stream )
+     FILE *stream )
 {
 	int print_count = 0;
 

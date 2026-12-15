@@ -87,7 +87,8 @@ int main( int argc, char * const argv[] )
 	          &filenames,
 	          &number_of_filenames,
 	          &error );
-#endif
+#endif /* defined( HAVE_WIDE_SYSTEM_CHARACTER ) */
+
 	SMRAW_TEST_ASSERT_EQUAL_INT(
 	 "result",
 	 result,
@@ -110,17 +111,10 @@ int main( int argc, char * const argv[] )
 	     filename_index < number_of_filenames;
 	     filename_index++ )
 	{
-#if defined( HAVE_WIDE_SYSTEM_CHARACTER )
 		fprintf(
 		 stdout,
-		 "%ls\n",
+		 "%" PRIs_SYSTEM "\n",
 		 filenames[ filename_index ] );
-#else
-		fprintf(
-		 stdout,
-		 "%s\n",
-		 filenames[ filename_index ] );
-#endif
 	}
 #if defined( HAVE_WIDE_SYSTEM_CHARACTER )
 	result = libsmraw_glob_wide_free(

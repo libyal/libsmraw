@@ -28,8 +28,8 @@
 #include "digest_hash.h"
 #include "log_handle.h"
 #include "smrawtools_libcerror.h"
-#include "smrawtools_libsmraw.h"
 #include "smrawtools_libhmac.h"
+#include "smrawtools_libsmraw.h"
 #include "storage_media_buffer.h"
 
 #if defined( __cplusplus )

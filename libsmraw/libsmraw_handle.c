@@ -221,7 +221,7 @@ int libsmraw_handle_free(
      libcerror_error_t **error )
 {
 	libsmraw_internal_handle_t *internal_handle = NULL;
-	static char *function                       = "libsmraw_internal_handle_free";
+	static char *function                       = "libsmraw_handle_free";
 	int result                                  = 1;
 
 	if( handle == NULL )
@@ -567,7 +567,7 @@ int libsmraw_handle_open(
 		/* Set the basename
 		 */
 		filename_length = narrow_string_length(
-				   filenames[ 0 ] );
+		                   filenames[ 0 ] );
 
 		if( filename_length <= 4 )
 		{
@@ -591,7 +591,7 @@ int libsmraw_handle_open(
 			 LIBCERROR_ERROR_DOMAIN_RUNTIME,
 			 LIBCERROR_RUNTIME_ERROR_INITIALIZE_FAILED,
 			 "%s: unable to set basename.",
-			function );
+			 function );
 
 			goto on_error;
 		}
@@ -615,7 +615,7 @@ int libsmraw_handle_open(
 		     filename_iterator++ )
 		{
 			filename_length = narrow_string_length(
-					   filenames[ filename_iterator ] );
+			                   filenames[ filename_iterator ] );
 
 			if( filename_length == 0 )
 			{
@@ -649,12 +649,12 @@ int libsmraw_handle_open(
 			     1,
 			     error ) != 1 )
 			{
-		                libcerror_error_set(
-		                 error,
-		                 LIBCERROR_ERROR_DOMAIN_RUNTIME,
-		                 LIBCERROR_RUNTIME_ERROR_SET_FAILED,
-		                 "%s: unable to set track offsets read in file IO handle: %d.",
-		                 function,
+				libcerror_error_set(
+				 error,
+				 LIBCERROR_ERROR_DOMAIN_RUNTIME,
+				 LIBCERROR_RUNTIME_ERROR_SET_FAILED,
+				 "%s: unable to set track offsets read in file IO handle: %d.",
+				 function,
 				 filename_iterator );
 
 				goto on_error;
@@ -703,7 +703,7 @@ int libsmraw_handle_open(
 		/* Set the basename
 		 */
 		filename_length = narrow_string_length(
-				   filenames[ 0 ] );
+		                   filenames[ 0 ] );
 
 		if( filename_length == 0 )
 		{
@@ -727,7 +727,7 @@ int libsmraw_handle_open(
 			 LIBCERROR_ERROR_DOMAIN_RUNTIME,
 			 LIBCERROR_RUNTIME_ERROR_INITIALIZE_FAILED,
 			 "%s: unable to set basename.",
-			function );
+			 function );
 
 			goto on_error;
 		}
@@ -1036,7 +1036,7 @@ int libsmraw_handle_open_wide(
 		/* Set the basename
 		 */
 		filename_length = wide_string_length(
-				   filenames[ 0 ] );
+		                   filenames[ 0 ] );
 
 		if( filename_length <= 4 )
 		{
@@ -1060,7 +1060,7 @@ int libsmraw_handle_open_wide(
 			 LIBCERROR_ERROR_DOMAIN_RUNTIME,
 			 LIBCERROR_RUNTIME_ERROR_INITIALIZE_FAILED,
 			 "%s: unable to set basename.",
-			function );
+			 function );
 
 			goto on_error;
 		}
@@ -1084,7 +1084,7 @@ int libsmraw_handle_open_wide(
 		     filename_iterator++ )
 		{
 			filename_length = wide_string_length(
-					   filenames[ filename_iterator ] );
+			                   filenames[ filename_iterator ] );
 
 			if( filename_length == 0 )
 			{
@@ -1118,15 +1118,15 @@ int libsmraw_handle_open_wide(
 			     1,
 			     error ) != 1 )
 			{
-		                libcerror_error_set(
-		                 error,
-		                 LIBCERROR_ERROR_DOMAIN_RUNTIME,
-		                 LIBCERROR_RUNTIME_ERROR_SET_FAILED,
-		                 "%s: unable to set track offsets read in file IO handle: %d.",
-		                 function,
+				libcerror_error_set(
+				 error,
+				 LIBCERROR_ERROR_DOMAIN_RUNTIME,
+				 LIBCERROR_RUNTIME_ERROR_SET_FAILED,
+				 "%s: unable to set track offsets read in file IO handle: %d.",
+				 function,
 				 filename_iterator );
 
-		                goto on_error;
+				goto on_error;
 			}
 #endif
 			if( libbfio_file_set_name_wide(
@@ -1172,7 +1172,7 @@ int libsmraw_handle_open_wide(
 		/* Set the basename
 		 */
 		filename_length = wide_string_length(
-				   filenames[ 0 ] );
+		                   filenames[ 0 ] );
 
 		if( filename_length == 0 )
 		{
@@ -1196,7 +1196,7 @@ int libsmraw_handle_open_wide(
 			 LIBCERROR_ERROR_DOMAIN_RUNTIME,
 			 LIBCERROR_RUNTIME_ERROR_INITIALIZE_FAILED,
 			 "%s: unable to set basename.",
-			function );
+			 function );
 
 			goto on_error;
 		}
@@ -1387,7 +1387,7 @@ on_error:
 	return( -1 );
 }
 
-#endif
+#endif /* defined( HAVE_WIDE_CHARACTER_TYPE ) */
 
 /* Opens a set of storage media RAW files using a Basic File IO (bfio) pool
  * Returns 1 if successful or -1 on error
@@ -1744,8 +1744,8 @@ int libsmraw_handle_read_information_file(
 		goto on_error;
 	}
 	result = libbfio_handle_exists(
-		  file_io_handle,
-		  error );
+	          file_io_handle,
+	          error );
 
 	if( result == -1 )
 	{
@@ -2004,9 +2004,10 @@ int libsmraw_handle_close(
 		}
 		internal_handle->file_io_pool_created_in_library = 0;
 	}
-	internal_handle->file_io_pool             = NULL;
-	internal_handle->read_values_initialized  = 0;
-	internal_handle->write_values_initialized = 0;
+	internal_handle->file_io_pool               = NULL;
+	internal_handle->read_values_initialized    = 0;
+	internal_handle->write_values_initialized   = 0;
+	internal_handle->write_information_on_close = 0;
 
 	if( libsmraw_io_handle_clear(
 	     internal_handle->io_handle,
@@ -2220,8 +2221,8 @@ ssize_t libsmraw_handle_read_buffer(
 on_error:
 #if defined( HAVE_LIBSMRAW_MULTI_THREAD_SUPPORT )
 	libcthreads_read_write_lock_release_for_write(
-	  internal_handle->read_write_lock,
-	  NULL );
+	 internal_handle->read_write_lock,
+	 NULL );
 #endif
 	return( -1 );
 }
@@ -2806,7 +2807,7 @@ int libsmraw_handle_get_segment_filename_wide(
      libcerror_error_t **error )
 {
 	libsmraw_internal_handle_t *internal_handle = NULL;
-	static char *function                      = "libsmraw_handle_get_segment_filename_wide";
+	static char *function                       = "libsmraw_handle_get_segment_filename_wide";
 
 	if( handle == NULL )
 	{
@@ -3227,7 +3228,7 @@ int libsmraw_handle_get_filename_wide(
 	return( 1 );
 }
 
-#endif
+#endif /* defined( HAVE_WIDE_CHARACTER_TYPE ) */
 
 /* Retrieves the file IO handle of the segment file of the current offset
  * Returns 1 if successful or -1 on error
@@ -3459,7 +3460,8 @@ int libsmraw_handle_set_media_size(
 
 		return( -1 );
 	}
-/* TODO add thread-safety support */
+	/* TODO add thread-safety support
+	 */
 	internal_handle->io_handle->media_size = media_size;
 
 	return( 1 );
@@ -3477,7 +3479,7 @@ int libsmraw_handle_get_bytes_per_sector(
 	libfvalue_value_t *value                    = NULL;
 	static char *function                       = "libsmraw_handle_get_bytes_per_sector";
 	const char *identifier                      = "bytes_per_sector";
-	size_t identifier_size                      = 16;
+	size_t identifier_size                      = 17;
 	uint64_t value_64bit                        = 0;
 	int result                                  = 0;
 
@@ -3522,7 +3524,8 @@ int libsmraw_handle_get_bytes_per_sector(
 #endif
 	*bytes_per_sector = 0;
 
-/* TODO refactor into media_values_get_64bit_value function ? */
+	/* TODO refactor into media_values_get_64bit_value function ?
+	 */
 	result = libfvalue_table_get_value_by_identifier(
 	          internal_handle->media_values,
 	          (uint8_t *) identifier,
@@ -3607,11 +3610,13 @@ int libsmraw_handle_set_bytes_per_sector(
      uint32_t bytes_per_sector,
      libcerror_error_t **error )
 {
+	uint8_t value_data[ 8 ];
+
 	libsmraw_internal_handle_t *internal_handle = NULL;
 	libfvalue_value_t *value                    = NULL;
 	static char *function                       = "libsmraw_handle_set_bytes_per_sector";
 	const char *identifier                      = "bytes_per_sector";
-	size_t identifier_size                      = 16;
+	size_t identifier_size                      = 17;
 	int result                                  = 0;
 
 	if( handle == NULL )
@@ -3639,8 +3644,10 @@ int libsmraw_handle_set_bytes_per_sector(
 
 		return( -1 );
 	}
-/* TODO add thread-safety support */
-/* TODO refactor into media_values_set_64bit_value function ? */
+	/* TODO add thread-safety support
+	 */
+	/* TODO refactor into media_values_set_64bit_value function ?
+	 */
 	result = libfvalue_table_get_value_by_identifier(
 	          internal_handle->media_values,
 	          (uint8_t *) identifier,
@@ -3697,6 +3704,45 @@ int libsmraw_handle_set_bytes_per_sector(
 
 			return( -1 );
 		}
+		if( memory_set(
+		     value_data,
+		     0,
+		     8 ) == NULL )
+		{
+			libcerror_error_set(
+			 error,
+			 LIBCERROR_ERROR_DOMAIN_MEMORY,
+			 LIBCERROR_MEMORY_ERROR_SET_FAILED,
+			 "%s: unable to clear value data.",
+			 function );
+
+			libfvalue_value_free(
+			 &value,
+			 NULL );
+
+			return( -1 );
+		}
+		if( libfvalue_value_set_data(
+		     value,
+		     value_data,
+		     8,
+		     LIBFVALUE_ENDIAN_LITTLE,
+		     LIBFVALUE_VALUE_DATA_FLAG_MANAGED,
+		     error ) != 1 )
+		{
+			libcerror_error_set(
+			 error,
+			 LIBCERROR_ERROR_DOMAIN_RUNTIME,
+			 LIBCERROR_RUNTIME_ERROR_SET_FAILED,
+			 "%s: unable to set data in value.",
+			 function );
+
+			libfvalue_value_free(
+			 &value,
+			 NULL );
+
+			return( -1 );
+		}
 		if( libfvalue_table_set_value(
 		     internal_handle->media_values,
 		     value,
@@ -3743,14 +3789,14 @@ int libsmraw_handle_get_media_type(
      uint8_t *media_type,
      libcerror_error_t **error )
 {
+	uint8_t value_string[ 16 ];
+
 	libsmraw_internal_handle_t *internal_handle = NULL;
 	libfvalue_value_t *value                    = NULL;
-	uint8_t *value_data                         = NULL;
 	static char *function                       = "libsmraw_handle_get_media_type";
 	const char *identifier                      = "media_type";
-	size_t identifier_size                      = 10;
-	size_t value_data_size                      = 0;
-	int encoding                                = 0;
+	size_t identifier_size                      = 11;
+	size_t value_string_size                    = 0;
 	int result                                  = 0;
 
 	if( handle == NULL )
@@ -3788,7 +3834,8 @@ int libsmraw_handle_get_media_type(
 
 		return( -1 );
 	}
-/* TODO add thread-safety support */
+	/* TODO add thread-safety support
+	 */
 	*media_type = LIBSMRAW_MEDIA_TYPE_UNKNOWN;
 
 	result = libfvalue_table_get_value_by_identifier(
@@ -3813,71 +3860,82 @@ int libsmraw_handle_get_media_type(
 	}
 	else if( result != 0 )
 	{
-		if( libfvalue_value_get_data(
-		     value,
-		     &value_data,
-		     &value_data_size,
-		     &encoding,
-		     error ) != 1 )
+		result = libfvalue_value_get_utf8_string_size(
+		          value,
+		          0,
+		          &value_string_size,
+		          error );
+
+		if( result == -1 )
 		{
 			libcerror_error_set(
 			 error,
 			 LIBCERROR_ERROR_DOMAIN_RUNTIME,
 			 LIBCERROR_RUNTIME_ERROR_GET_FAILED,
-			 "%s: unable to retrieve value data.",
+			 "%s: unable to retrieve value UTF-8 string size.",
 			 function );
 
 			return( -1 );
 		}
-		if( value_data == NULL )
+		else if( ( result != 0 )
+		      && ( value_string_size > 0 )
+		      && ( value_string_size <= 16 ) )
 		{
-			libcerror_error_set(
-			 error,
-			 LIBCERROR_ERROR_DOMAIN_RUNTIME,
-			 LIBCERROR_RUNTIME_ERROR_VALUE_MISSING,
-			 "%s: missing value data.",
-			 function );
+			if( libfvalue_value_copy_to_utf8_string(
+			     value,
+			     0,
+			     value_string,
+			     16,
+			     error ) != 1 )
+			{
+				libcerror_error_set(
+				 error,
+				 LIBCERROR_ERROR_DOMAIN_RUNTIME,
+				 LIBCERROR_RUNTIME_ERROR_COPY_FAILED,
+				 "%s: unable to copy value to UTF-8 string.",
+				 function );
 
-			return( -1 );
-		}
-		if( value_data_size == 6 )
-		{
-			if( narrow_string_compare(
-			     "fixed",
-			     value_data,
-			     5 ) == 0 )
-			{
-				*media_type = LIBSMRAW_MEDIA_TYPE_FIXED;
+				return( -1 );
 			}
-		}
-		else if( value_data_size == 7 )
-		{
-			if( narrow_string_compare(
-			     "memory",
-			     value_data,
-			     6 ) == 0 )
+			if( value_string_size == 6 )
 			{
-				*media_type = LIBSMRAW_MEDIA_TYPE_MEMORY;
+				if( narrow_string_compare(
+				     "fixed",
+				     (char *) value_string,
+				     5 ) == 0 )
+				{
+					*media_type = LIBSMRAW_MEDIA_TYPE_FIXED;
+				}
 			}
-		}
-		else if( value_data_size == 8 )
-		{
-			if( narrow_string_compare(
-			     "optical",
-			     value_data,
-			     7 ) == 0 )
+			else if( value_string_size == 7 )
 			{
-				*media_type = LIBSMRAW_MEDIA_TYPE_OPTICAL;
+				if( narrow_string_compare(
+				     "memory",
+				     (char *) value_string,
+				     6 ) == 0 )
+				{
+					*media_type = LIBSMRAW_MEDIA_TYPE_MEMORY;
+				}
 			}
-		}
-		else if( value_data_size == 10 )
-		{
-			if( narrow_string_compare(
-			     "removable",
-			     value_data,
-			     9 ) == 0 )
+			else if( value_string_size == 8 )
 			{
-				*media_type = LIBSMRAW_MEDIA_TYPE_REMOVABLE;
+				if( narrow_string_compare(
+				     "optical",
+				     (char *) value_string,
+				     7 ) == 0 )
+				{
+					*media_type = LIBSMRAW_MEDIA_TYPE_OPTICAL;
+				}
+			}
+			else if( value_string_size == 10 )
+			{
+				if( narrow_string_compare(
+				     "removable",
+				     (char *) value_string,
+				     9 ) == 0 )
+				{
+					*media_type = LIBSMRAW_MEDIA_TYPE_REMOVABLE;
+				}
 			}
 		}
 	}
@@ -3897,7 +3955,7 @@ int libsmraw_handle_set_media_type(
 	static char *function                       = "libsmraw_handle_set_media_type";
 	const char *identifier                      = "media_type";
 	const char *value_string                    = NULL;
-	size_t identifier_size                      = 10;
+	size_t identifier_size                      = 11;
 	size_t value_string_length                  = 0;
 	int result                                  = 0;
 
@@ -3926,7 +3984,8 @@ int libsmraw_handle_set_media_type(
 
 		return( -1 );
 	}
-/* TODO add thread-safety support */
+	/* TODO add thread-safety support
+	 */
 	switch( media_type )
 	{
 		case LIBSMRAW_MEDIA_TYPE_FIXED:
@@ -4067,14 +4126,14 @@ int libsmraw_handle_get_media_flags(
      uint8_t *media_flags,
      libcerror_error_t **error )
 {
+	uint8_t value_string[ 16 ];
+
 	libsmraw_internal_handle_t *internal_handle = NULL;
 	libfvalue_value_t *value                    = NULL;
-	uint8_t *value_data                         = NULL;
 	static char *function                       = "libsmraw_handle_get_media_flags";
 	const char *identifier                      = "media_flags";
-	size_t identifier_size                      = 11;
-	size_t value_data_size                      = 0;
-	int encoding                                = 0;
+	size_t identifier_size                      = 12;
+	size_t value_string_size                    = 0;
 	int result                                  = 0;
 
 	if( handle == NULL )
@@ -4112,7 +4171,8 @@ int libsmraw_handle_get_media_flags(
 
 		return( -1 );
 	}
-/* TODO add thread-safety support */
+	/* TODO add thread-safety support
+	 */
 	result = libfvalue_table_get_value_by_identifier(
 	          internal_handle->media_values,
 	          (uint8_t *) identifier,
@@ -4135,51 +4195,62 @@ int libsmraw_handle_get_media_flags(
 	}
 	else if( result != 0 )
 	{
-		if( libfvalue_value_get_data(
-		     value,
-		     &value_data,
-		     &value_data_size,
-		     &encoding,
-		     error ) != 1 )
+		result = libfvalue_value_get_utf8_string_size(
+		          value,
+		          0,
+		          &value_string_size,
+		          error );
+
+		if( result == -1 )
 		{
 			libcerror_error_set(
 			 error,
 			 LIBCERROR_ERROR_DOMAIN_RUNTIME,
 			 LIBCERROR_RUNTIME_ERROR_GET_FAILED,
-			 "%s: unable to retrieve value data.",
+			 "%s: unable to retrieve value UTF-8 string size.",
 			 function );
 
 			return( -1 );
 		}
-		if( value_data == NULL )
+		else if( ( result != 0 )
+		      && ( value_string_size > 0 )
+		      && ( value_string_size <= 16 ) )
 		{
-			libcerror_error_set(
-			 error,
-			 LIBCERROR_ERROR_DOMAIN_RUNTIME,
-			 LIBCERROR_RUNTIME_ERROR_VALUE_MISSING,
-			 "%s: missing value data.",
-			 function );
-
-			return( -1 );
-		}
-		if( value_data_size == 8 )
-		{
-			if( narrow_string_compare(
-			     "logical",
-			     value_data,
-			     7 ) == 0 )
+			if( libfvalue_value_copy_to_utf8_string(
+			     value,
+			     0,
+			     value_string,
+			     16,
+			     error ) != 1 )
 			{
-				*media_flags &= ~( LIBSMRAW_MEDIA_FLAG_PHYSICAL );
+				libcerror_error_set(
+				 error,
+				 LIBCERROR_ERROR_DOMAIN_RUNTIME,
+				 LIBCERROR_RUNTIME_ERROR_COPY_FAILED,
+				 "%s: unable to copy value to UTF-8 string.",
+				 function );
+
+				return( -1 );
 			}
-		}
-		else if( value_data_size == 9 )
-		{
-			if( narrow_string_compare(
-			     "physical",
-			     value_data,
-			     8 ) == 0 )
+			if( value_string_size == 8 )
 			{
-				*media_flags |= LIBSMRAW_MEDIA_FLAG_PHYSICAL;
+				if( narrow_string_compare(
+				     "logical",
+				     (char *) value_string,
+				     7 ) == 0 )
+				{
+					*media_flags &= ~( LIBSMRAW_MEDIA_FLAG_PHYSICAL );
+				}
+			}
+			else if( value_string_size == 9 )
+			{
+				if( narrow_string_compare(
+				     "physical",
+				     (char *) value_string,
+				     8 ) == 0 )
+				{
+					*media_flags |= LIBSMRAW_MEDIA_FLAG_PHYSICAL;
+				}
 			}
 		}
 	}
@@ -4199,7 +4270,7 @@ int libsmraw_handle_set_media_flags(
 	static char *function                       = "libsmraw_handle_set_media_flags";
 	const char *identifier                      = "media_flags";
 	const char *value_string                    = NULL;
-	size_t identifier_size                      = 11;
+	size_t identifier_size                      = 12;
 	size_t value_string_length                  = 0;
 	int result                                  = 0;
 
@@ -4240,7 +4311,8 @@ int libsmraw_handle_set_media_flags(
 
 		return( -1 );
 	}
-/* TODO add thread-safety support */
+	/* TODO add thread-safety support
+	 */
 	if( ( media_flags & LIBSMRAW_MEDIA_FLAG_PHYSICAL ) != 0 )
 	{
 		value_string        = "physical";
@@ -4381,7 +4453,8 @@ int libsmraw_handle_get_number_of_information_values(
 
 		return( -1 );
 	}
-/* TODO add thread-safety support */
+	/* TODO add thread-safety support
+	 */
 	if( libfvalue_table_get_number_of_values(
 	     internal_handle->information_values,
 	     number_of_information_values,
@@ -4438,7 +4511,8 @@ int libsmraw_handle_get_information_value_identifier_size(
 
 		return( -1 );
 	}
-/* TODO add thread-safety support */
+	/* TODO add thread-safety support
+	 */
 	if( libfvalue_table_get_value_by_index(
 	     internal_handle->information_values,
 	     information_value_index,
@@ -4527,7 +4601,8 @@ int libsmraw_handle_get_information_value_identifier(
 
 		return( -1 );
 	}
-/* TODO add thread-safety support */
+	/* TODO add thread-safety support
+	 */
 	if( libfvalue_table_get_value_by_index(
 	     internal_handle->information_values,
 	     information_value_index,
@@ -4651,7 +4726,8 @@ int libsmraw_handle_get_utf8_information_value_size(
 
 		return( -1 );
 	}
-/* TODO add thread-safety support */
+	/* TODO add thread-safety support
+	 */
 	result = libfvalue_table_get_value_by_identifier(
 	          internal_handle->information_values,
 	          identifier,
@@ -4746,7 +4822,8 @@ int libsmraw_handle_get_utf8_information_value(
 
 		return( -1 );
 	}
-/* TODO add thread-safety support */
+	/* TODO add thread-safety support
+	 */
 	result = libfvalue_table_get_value_by_identifier(
 	          internal_handle->information_values,
 	          identifier,
@@ -4841,7 +4918,8 @@ int libsmraw_handle_set_utf8_information_value(
 
 		return( -1 );
 	}
-/* TODO add thread-safety support */
+	/* TODO add thread-safety support
+	 */
 	result = libfvalue_table_get_value_by_identifier(
 	          internal_handle->information_values,
 	          identifier,
@@ -4989,7 +5067,8 @@ int libsmraw_handle_get_utf16_information_value_size(
 
 		return( -1 );
 	}
-/* TODO add thread-safety support */
+	/* TODO add thread-safety support
+	 */
 	result = libfvalue_table_get_value_by_identifier(
 	          internal_handle->information_values,
 	          identifier,
@@ -5084,7 +5163,8 @@ int libsmraw_handle_get_utf16_information_value(
 
 		return( -1 );
 	}
-/* TODO add thread-safety support */
+	/* TODO add thread-safety support
+	 */
 	result = libfvalue_table_get_value_by_identifier(
 	          internal_handle->information_values,
 	          identifier,
@@ -5179,7 +5259,8 @@ int libsmraw_handle_set_utf16_information_value(
 
 		return( -1 );
 	}
-/* TODO add thread-safety support */
+	/* TODO add thread-safety support
+	 */
 	result = libfvalue_table_get_value_by_identifier(
 	          internal_handle->information_values,
 	          identifier,
@@ -5311,7 +5392,8 @@ int libsmraw_handle_get_number_of_integrity_hash_values(
 
 		return( -1 );
 	}
-/* TODO add thread-safety support */
+	/* TODO add thread-safety support
+	 */
 	if( libfvalue_table_get_number_of_values(
 	     internal_handle->integrity_hash_values,
 	     number_of_integrity_hash_values,
@@ -5368,7 +5450,8 @@ int libsmraw_handle_get_integrity_hash_value_identifier_size(
 
 		return( -1 );
 	}
-/* TODO add thread-safety support */
+	/* TODO add thread-safety support
+	 */
 	if( libfvalue_table_get_value_by_index(
 	     internal_handle->integrity_hash_values,
 	     integrity_hash_value_index,
@@ -5457,7 +5540,8 @@ int libsmraw_handle_get_integrity_hash_value_identifier(
 
 		return( -1 );
 	}
-/* TODO add thread-safety support */
+	/* TODO add thread-safety support
+	 */
 	if( libfvalue_table_get_value_by_index(
 	     internal_handle->integrity_hash_values,
 	     integrity_hash_value_index,
@@ -5581,7 +5665,8 @@ int libsmraw_handle_get_utf8_integrity_hash_value_size(
 
 		return( -1 );
 	}
-/* TODO add thread-safety support */
+	/* TODO add thread-safety support
+	 */
 	result = libfvalue_table_get_value_by_identifier(
 	          internal_handle->integrity_hash_values,
 	          identifier,
@@ -5676,7 +5761,8 @@ int libsmraw_handle_get_utf8_integrity_hash_value(
 
 		return( -1 );
 	}
-/* TODO add thread-safety support */
+	/* TODO add thread-safety support
+	 */
 	result = libfvalue_table_get_value_by_identifier(
 	          internal_handle->integrity_hash_values,
 	          identifier,
@@ -5771,7 +5857,8 @@ int libsmraw_handle_set_utf8_integrity_hash_value(
 
 		return( -1 );
 	}
-/* TODO add thread-safety support */
+	/* TODO add thread-safety support
+	 */
 	result = libfvalue_table_get_value_by_identifier(
 	          internal_handle->integrity_hash_values,
 	          identifier,
@@ -5919,7 +6006,8 @@ int libsmraw_handle_get_utf16_integrity_hash_value_size(
 
 		return( -1 );
 	}
-/* TODO add thread-safety support */
+	/* TODO add thread-safety support
+	 */
 	result = libfvalue_table_get_value_by_identifier(
 	          internal_handle->integrity_hash_values,
 	          identifier,
@@ -6014,7 +6102,8 @@ int libsmraw_handle_get_utf16_integrity_hash_value(
 
 		return( -1 );
 	}
-/* TODO add thread-safety support */
+	/* TODO add thread-safety support
+	 */
 	result = libfvalue_table_get_value_by_identifier(
 	          internal_handle->integrity_hash_values,
 	          identifier,
@@ -6109,7 +6198,8 @@ int libsmraw_handle_set_utf16_integrity_hash_value(
 
 		return( -1 );
 	}
-/* TODO add thread-safety support */
+	/* TODO add thread-safety support
+	 */
 	result = libfvalue_table_get_value_by_identifier(
 	          internal_handle->integrity_hash_values,
 	          identifier,
